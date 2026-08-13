@@ -1,0 +1,352 @@
+---
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import Section from "../components/layout/Section.astro";
+import Container from "../components/layout/Container.astro";
+import Badge from "../components/ui/Badge.astro";
+import Button from "../components/ui/Button.astro";
+import Icon from "../components/ui/Icon.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const previewRows = [
+	{ icon: "workflow" as const, label: "Estado y fase actual del proyecto" },
+	{ icon: "check" as const, label: "Entregables y documentos aprobados" },
+	{ icon: "window" as const, label: "Documentación de referencia" },
+	{ icon: "check" as const, label: "Un canal de soporte directo" },
+];
+
+const futureFlow = [
+	{
+		title: "Invitación",
+		body: "Cuando este acceso exista, se ofrecerá solo a clientes con un proyecto en curso — no habrá alta pública ni registro abierto.",
+	},
+	{
+		title: "Acceso",
+		body: "Sería por enlace privado, sin contraseña que gestionar ni cuenta que crear — hoy no hay ningún sistema de autenticación detrás de esto.",
+	},
+	{
+		title: "Consulta",
+		body: "Se podría consultar estado, entregables y documentación en un solo sitio — de momento todo eso sigue llegando por el canal de contacto ya acordado.",
+	},
+];
+---
+
+<BaseLayout
+	title="Área clientes"
+	description="Área de clientes de YSWorks: todavía no disponible. Espacio privado y por invitación, en preparación."
+>
+	<Navbar slot="header" />
+
+	<Section spacing="lg" class="section--band corner-frame section--continuity">
+		<div class="section-backdrop section-backdrop--fade-both" aria-hidden="true"></div>
+		<Container size="lg">
+			<div class="access-layout reveal-on-scroll">
+				<div class="access-layout__intro">
+					<span class="page-spine-echo" aria-hidden="true">
+						<span class="page-spine-echo__line"></span>
+						<span class="pulse-dot"></span>
+					</span>
+					<div class="panel__status">
+						<span class="pulse-dot" aria-hidden="true"></span>
+						<span>Estado: en preparación</span>
+					</div>
+					<Badge tone="accent">Próximamente</Badge>
+					<h1>Área clientes</h1>
+					<p class="access-layout__lead">
+						Un espacio privado para consultar el estado de tu
+						proyecto en un solo sitio.
+					</p>
+				</div>
+
+				<div class="access-layout__panel">
+					<div class="system-panel depth-card corner-frame">
+						<div class="system-panel__bar">
+							<span class="system-panel__dots" aria-hidden="true">
+								<span></span><span></span><span></span>
+							</span>
+							<span class="system-panel__label">
+								Área clientes — vista previa
+							</span>
+						</div>
+						<div class="system-panel__body">
+							<ul class="access-rows">
+								{
+									previewRows.map((row) => (
+										<li>
+											<span class="access-rows__icon">
+												<Icon name={row.icon} />
+											</span>
+											<span class="access-rows__label">{row.label}</span>
+											<span class="access-rows__value" aria-hidden="true">
+												—
+											</span>
+										</li>
+									))
+								}
+							</ul>
+							<p class="access-rows__caption">
+								Vista conceptual — sin datos reales, sin
+								inicio de sesión.
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="access-layout__detail">
+					<div class="rich-text">
+						<p>
+							YSWorks está preparando un área de clientes
+							privada — tanto para proyectos a medida como para
+							paquetes fijos — pensada para consultar todo lo
+							relevante de un proyecto en un solo sitio. El
+							panel de arriba muestra, a modo de vista
+							conceptual, qué tipo de información reunirá.
+						</p>
+						<p>
+							Todavía no existe. No hay ningún inicio de sesión
+							activo, ninguna cuenta que crear, y ningún dato de
+							cliente almacenado aquí. Cuando exista, el acceso
+							será únicamente por invitación, para clientes con
+							un proyecto en curso.
+						</p>
+						<p>
+							Si ya trabajas con YSWorks, cualquier
+							actualización llega por el canal de contacto ya
+							acordado — no por este sitio.
+						</p>
+					</div>
+					<Button href="/contacto" variant="secondary">
+						¿Tienes un proyecto en marcha? Contacto
+					</Button>
+				</div>
+			</div>
+
+			<div class="future-flow reveal-on-scroll">
+				<p class="section-eyebrow">Posible flujo futuro</p>
+				<h2>Cuando exista, funcionará así</h2>
+				<ol class="future-flow__steps">
+					{
+						futureFlow.map((step, index) => (
+							<li>
+								<span class="future-flow__num">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<div class="future-flow__content">
+									<h3>{step.title}</h3>
+									<p>{step.body}</p>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+				<p class="future-flow__caption">
+					Descripción conceptual de un flujo futuro — no existe
+					todavía ningún inicio de sesión, cuenta ni sistema de
+					autenticación activo.
+				</p>
+			</div>
+		</Container>
+	</Section>
+
+	<Footer slot="footer" />
+</BaseLayout>
+
+<style>
+	.access-layout {
+		display: grid;
+		gap: var(--space-8);
+		align-items: start;
+	}
+
+	.access-layout__intro,
+	.access-layout__detail {
+		display: grid;
+		gap: var(--space-5);
+		justify-items: start;
+	}
+
+	.panel__status {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.access-layout__intro h1 {
+		font-size: var(--font-size-32);
+		line-height: var(--line-height-tight);
+	}
+
+	.access-layout__lead {
+		font-size: var(--font-size-18);
+		color: var(--color-text-secondary);
+	}
+
+	.rich-text {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 40rem;
+	}
+
+	.access-layout__panel {
+		position: relative;
+	}
+
+	.access-rows {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.access-rows li {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding-block: var(--space-2);
+		border-bottom: 1px solid var(--color-border-subtle);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+	}
+
+	.access-rows li:last-child {
+		border-bottom: none;
+	}
+
+	.access-rows__icon {
+		display: inline-grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		flex-shrink: 0;
+		border-radius: var(--radius-6);
+		background: var(--color-bg);
+	}
+
+	.access-rows__icon :global(.icon) {
+		width: 1rem;
+		height: 1rem;
+		color: var(--color-text-muted);
+	}
+
+	.access-rows__label {
+		flex: 1;
+	}
+
+	.access-rows__value {
+		color: var(--color-text-disabled);
+		font-family: var(--font-mono);
+	}
+
+	.access-rows__caption {
+		margin: var(--space-5) 0 0;
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		letter-spacing: 0.02em;
+	}
+
+	.future-flow {
+		margin-top: var(--space-10);
+		padding-top: var(--space-8);
+		border-top: 1px solid var(--color-border-subtle);
+	}
+
+	.future-flow h2 {
+		margin: 0 0 var(--space-6);
+		max-width: 32rem;
+		font-size: var(--font-size-24);
+		line-height: var(--line-height-heading);
+	}
+
+	.future-flow__steps {
+		display: grid;
+		gap: var(--space-5);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.future-flow__steps li {
+		display: flex;
+		gap: var(--space-4);
+	}
+
+	.future-flow__num {
+		flex-shrink: 0;
+		color: var(--color-accent-strong);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.future-flow__content h3 {
+		margin: 0 0 var(--space-1);
+		font-size: var(--font-size-16);
+	}
+
+	.future-flow__content p {
+		margin: 0;
+		max-width: 32rem;
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+		line-height: var(--line-height-body);
+	}
+
+	.future-flow__caption {
+		margin: var(--space-6) 0 0;
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		letter-spacing: 0.02em;
+	}
+
+	@media (min-width: 768px) {
+		.access-layout__intro h1 {
+			font-size: var(--font-size-48);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		/* Restores the original desktop reading (full text column on
+		   the left, preview panel on the right) — the panel spans both
+		   rows of the left column's two blocks via named grid areas,
+		   so intro/detail stay visually one column while sitting in
+		   separate DOM nodes for mobile's sake. */
+		.access-layout {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+			grid-template-areas: "intro panel" "detail panel";
+			gap: var(--space-10);
+		}
+
+		.access-layout__intro {
+			grid-area: intro;
+		}
+
+		.access-layout__panel {
+			grid-area: panel;
+			/* Desktop audit: the panel (a fixed-height preview mock) is
+			   ~320px shorter than the intro+detail text column it spans
+			   on desktop, and top-aligning left it stranded with a large
+			   dead zone below — read as an accidental gap, not a
+			   composed one. Centering it in the spanned row splits that
+			   space evenly above/below instead. */
+			align-self: center;
+		}
+
+		.access-layout__detail {
+			grid-area: detail;
+			align-content: start;
+		}
+
+		.future-flow__steps {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-6);
+		}
+	}
+</style>

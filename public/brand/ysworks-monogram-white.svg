@@ -1,0 +1,6 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">YSWorks monogram — white</title>
+  <desc id="desc">YW monogram, single-tone white (#FAFAFA), transparent background — for dark or colored surfaces where the purple accent should not appear. Same geometry as ysworks-monogram-color.svg, recolored only.</desc>
+  <path d="M70 170 L190 290 L110 370" stroke="#FAFAFA" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M190 290 L280 200 L350 270 L460 160" stroke="#FAFAFA" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">YSWorks monogram — color</title>
+  <desc id="desc">YW monogram, transparent background: a white two-segment "Y" fork meeting a purple ascending "W" zigzag. Historical asset, superseded by the raster exports in public/brand/final/ — kept for reference only, not used live. For inline use (header, footer, hero) where a self-contained tile is not wanted — see ysworks-monogram-tile.svg for the icon-slot variant.</desc>
+  <path d="M70 170 L190 290 L110 370" stroke="#FAFAFA" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M190 290 L280 200 L350 270 L460 160" stroke="#6D5EF7" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2"/>
+</svg>

@@ -1,0 +1,810 @@
+---
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import Section from "../components/layout/Section.astro";
+import Container from "../components/layout/Container.astro";
+import Card from "../components/ui/Card.astro";
+import Icon from "../components/ui/Icon.astro";
+import ClosingCta from "../components/ui/ClosingCta.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Servicios"
+	description="Servicios de YSWorks: automatización práctica con IA y sistemas web, con un proceso repetible y verificable."
+>
+	<Navbar slot="header" />
+
+	<Section spacing="lg" class="services-hero-header">
+		<Container size="lg">
+			<div class="page-header">
+				<span class="page-spine-echo" aria-hidden="true">
+					<span class="page-spine-echo__line"></span>
+					<span class="pulse-dot"></span>
+				</span>
+				<p class="section-eyebrow">Capacidades</p>
+				<h1>Servicios</h1>
+				<p>YSWorks trabaja en dos áreas complementarias:</p>
+			</div>
+		</Container>
+	</Section>
+
+	<div class="section-spine">
+	<div class="section-spine__line" aria-hidden="true">
+		<span class="section-spine__signal" aria-hidden="true"></span>
+	</div>
+
+	<Section spacing="sm" class="section--continuity services-areas-intro">
+		<div class="section-backdrop section-backdrop--top" aria-hidden="true"></div>
+		<div class="spine-connector spine-connector--origin" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="lg">
+			<p class="section-eyebrow">Dos áreas, no seis</p>
+			<div class="service-rows">
+				<div class="service-row reveal-on-scroll" style="--reveal-delay: 0ms">
+					<div class="service-row__marker">
+						<span class="service-row__icon">
+							<Icon name="workflow" />
+						</span>
+						<span class="service-row__index">01</span>
+					</div>
+					<div class="service-row__content">
+						<h2>Automatización práctica con IA</h2>
+						<p>
+							Flujos de trabajo, integraciones y agentes que
+							resuelven tareas concretas, no demostraciones. El
+							objetivo es reducir trabajo manual repetitivo con
+							soluciones que se pueden explicar y mantener
+							después de entregarse.
+						</p>
+						<p>
+							Esto va desde automatizar una tarea puntual y
+							repetitiva hasta conectar herramientas que ya se
+							usan, siempre partiendo de un caso real y no de
+							una lista genérica de funciones.
+						</p>
+						<ul class="service-row__points">
+							<li>Desde una tarea puntual hasta un flujo completo</li>
+							<li>Documentado y mantenible por cualquiera, no solo por quien lo construyó</li>
+							<li>Supervisión humana siempre presente, sin decisiones automáticas ocultas</li>
+						</ul>
+					</div>
+				</div>
+				<div
+					class="service-row service-row--reverse reveal-on-scroll"
+					style="--reveal-delay: 100ms"
+				>
+					<div class="service-row__marker">
+						<span class="service-row__icon">
+							<Icon name="window" />
+						</span>
+						<span class="service-row__index">02</span>
+					</div>
+					<div class="service-row__content">
+						<h2>Sistemas web</h2>
+						<p>
+							Sitios y aplicaciones sencillas, construidas para
+							durar: código claro, sin dependencias
+							innecesarias, y una estructura fácil de entender
+							por cualquiera que la revise más adelante.
+						</p>
+						<p>
+							El alcance se ajusta a lo que el proyecto necesita
+							de verdad — sin añadir infraestructura, librerías
+							ni complejidad que no aporten valor real a quien
+							lo usa o lo mantiene después.
+						</p>
+						<ul class="service-row__points">
+							<li>Desde una landing cuidada hasta un sistema interno a medida</li>
+							<li>Código fuente entregado — sin depender de YSWorks para seguir adelante</li>
+							<li>Rendimiento y accesibilidad cuidados desde el principio, no añadidos al final</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<Section spacing="md" class="section--continuity">
+		<div class="section-backdrop section-backdrop--fade-both" aria-hidden="true"></div>
+		<div class="spine-connector" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="lg">
+			<div class="compare reveal-on-scroll">
+				<svg
+					class="compare__rail"
+					viewBox="0 0 100 10"
+					preserveAspectRatio="none"
+					focusable="false"
+					aria-hidden="true"
+				>
+					<line
+						class="draw-line compare__rail-line"
+						x1="8"
+						y1="5"
+						x2="92"
+						y2="5"
+						style="--line-length: 84; --line-delay: 150ms"></line>
+				</svg>
+				<span class="compare__rail-node" aria-hidden="true"></span>
+				<div class="compare__item">
+					<span class="compare__icon">
+						<Icon name="workflow" />
+					</span>
+					<p class="compare__eyebrow">Alcance abierto</p>
+					<h2>Servicio a medida</h2>
+					<p>
+						El alcance se define hablando: encaja cuando el
+						problema es específico, el contexto importa, o
+						todavía no está claro qué hace falta exactamente.
+					</p>
+				</div>
+				<div class="compare__item compare__item--accent depth-card">
+					<span class="compare__icon">
+						<Icon name="check" />
+					</span>
+					<p class="compare__eyebrow">
+						<span class="pulse-dot" aria-hidden="true"></span>
+						Alcance cerrado
+					</p>
+					<h2>Paquete fijo</h2>
+					<p>
+						El alcance ya está definido de antemano: encaja
+						cuando sabes qué necesitas y prefieres algo acotado,
+						con límites claros desde el principio.
+					</p>
+					<p class="card-grid__more">
+						<a class="card-grid__more-link" href="/paquetes">
+							<span>Ver paquetes</span>
+							<span class="card-grid__more-arrow" aria-hidden="true">&rarr;</span>
+						</a>
+					</p>
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<Section spacing="sm" id="proceso" class="section--continuity">
+		<div class="section-backdrop section-backdrop--fade-both" aria-hidden="true"></div>
+		<div class="spine-connector" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="md">
+			<div class="rich-text reveal-on-scroll">
+				<p class="section-eyebrow">Cómo se trabaja</p>
+				<h2>Proceso</h2>
+				<p>
+					Cada decisión relevante queda registrada, cada entrega
+					sigue un proceso repetible, y ninguna afirmación sobre
+					resultados se hace sin algo que la sostenga. Esta
+					disciplina viene de cómo YSWorks opera internamente — no
+					es una promesa de marketing, es una forma de trabajar.
+				</p>
+			</div>
+		</Container>
+		<Container size="xl">
+			<ol class="process-grid reveal-on-scroll">
+				<svg
+					class="process-grid__rail"
+					viewBox="0 0 100 10"
+					preserveAspectRatio="none"
+					focusable="false"
+					aria-hidden="true"
+				>
+					<line
+						class="draw-line process-grid__rail-line"
+						x1="12.5"
+						y1="5"
+						x2="87.5"
+						y2="5"
+						style="--line-length: 75; --line-delay: 200ms"></line>
+				</svg>
+				<li>
+					<Card as="div" class="depth-card reveal-on-scroll" style="--reveal-delay: 0ms">
+						<span class="process-grid__step">01</span>
+						<h3>Entender</h3>
+						<p>
+							Antes de proponer nada, se entiende el problema
+							real y sus límites: qué se necesita, qué
+							restricciones existen y qué es innecesario añadir.
+						</p>
+					</Card>
+				</li>
+				<li>
+					<Card as="div" class="depth-card reveal-on-scroll" style="--reveal-delay: 80ms">
+						<span class="process-grid__step">02</span>
+						<h3>Definir</h3>
+						<p>
+							Se acuerda el alcance y el enfoque técnico,
+							dejando explícito qué queda dentro y qué queda
+							fuera, para evitar sorpresas más adelante.
+						</p>
+					</Card>
+				</li>
+				<li>
+					<Card as="div" class="depth-card reveal-on-scroll" style="--reveal-delay: 160ms">
+						<span class="process-grid__step">03</span>
+						<h3>Construir</h3>
+						<p>
+							El trabajo avanza en pasos pequeños y revisables,
+							priorizando código claro y mantenible sobre
+							soluciones rápidas pero frágiles.
+						</p>
+					</Card>
+				</li>
+				<li>
+					<Card as="div" class="depth-card reveal-on-scroll" style="--reveal-delay: 240ms">
+						<span class="process-grid__step">04</span>
+						<h3>Mejorar</h3>
+						<p>
+							Los resultados se ajustan según lo aprendido, y
+							los cambios de rumbo quedan documentados — no solo
+							el resultado final, también por qué cambió.
+						</p>
+					</Card>
+				</li>
+			</ol>
+		</Container>
+		<Container size="md">
+			<div class="deliverables reveal-on-scroll">
+				<p class="section-eyebrow">Qué recibes</p>
+				<ul class="deliverables__list">
+					<li>
+						<Icon name="check" />
+						<span>Código fuente completo, sin licencias atadas a YSWorks</span>
+					</li>
+					<li>
+						<Icon name="check" />
+						<span>Documentación de las decisiones clave, no solo del resultado final</span>
+					</li>
+					<li>
+						<Icon name="check" />
+						<span>Una entrega que funciona sin depender de soporte continuo — el mantenimiento es aparte, si lo quieres</span>
+					</li>
+				</ul>
+			</div>
+		</Container>
+	</Section>
+
+	<Section spacing="lg" class="section--continuity">
+		<div class="spine-connector spine-connector--terminus" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="md">
+			<ClosingCta
+				heading="¿Encaja con lo que necesitas?"
+				body="Escribe con el contexto del proyecto — alcance, plazos, y lo que ya existe."
+				ctaLabel="Empezar una conversación"
+				class="services-closing-cta"
+			/>
+		</Container>
+	</Section>
+	</div>
+
+	<Footer slot="footer" />
+</BaseLayout>
+
+<style>
+	.page-header {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 40rem;
+	}
+
+	.page-header h1 {
+		font-size: var(--font-size-32);
+		line-height: var(--line-height-tight);
+	}
+
+	.page-header p {
+		font-size: var(--font-size-18);
+	}
+
+	.service-rows {
+		display: grid;
+		gap: var(--space-8);
+		margin-top: var(--space-6);
+	}
+
+	.service-row {
+		display: grid;
+		gap: var(--space-6);
+		padding-top: var(--space-8);
+		border-top: 1px solid var(--color-border-subtle);
+	}
+
+	.service-row:first-child {
+		padding-top: 0;
+		border-top: none;
+	}
+
+	.service-row__marker {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+	}
+
+	.service-row__icon {
+		display: inline-grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-8);
+		background: var(--color-surface);
+	}
+
+	.service-row__icon :global(.icon) {
+		width: 1.375rem;
+		height: 1.375rem;
+		color: var(--color-accent-strong);
+	}
+
+	.service-row__index {
+		color: var(--color-text-disabled);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-semibold);
+		letter-spacing: 0.04em;
+	}
+
+	.service-row__content {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 40rem;
+	}
+
+	.service-row__content h2 {
+		font-size: var(--font-size-24);
+		line-height: var(--line-height-heading);
+	}
+
+	.service-row__points {
+		display: grid;
+		gap: var(--space-2);
+		margin: var(--space-1) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.service-row__points li {
+		position: relative;
+		padding-left: var(--space-4);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+		line-height: var(--line-height-body);
+	}
+
+	.service-row__points li::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0.65em;
+		width: 0.375rem;
+		height: 0.375rem;
+		border-radius: var(--radius-full);
+		background: var(--color-accent-strong);
+	}
+
+	.compare {
+		position: relative;
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	/* Ties the two options together as one decision with two paths,
+	   instead of two isolated boxes side by side (a generic pricing-
+	   table pattern otherwise) — desktop-only, where the two-column
+	   layout puts them close enough for a connecting line to actually
+	   read as connecting rather than floating in the gap. */
+	.compare__rail {
+		display: none;
+	}
+
+	.compare__rail-node {
+		display: none;
+	}
+
+	.compare__item {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		align-content: start;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-8);
+		background: var(--color-surface);
+	}
+
+	.compare__icon {
+		display: inline-grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-8);
+		background: var(--color-bg);
+	}
+
+	.compare__icon :global(.icon) {
+		width: 1.25rem;
+		height: 1.25rem;
+		color: var(--color-text-muted);
+	}
+
+	.compare__item--accent {
+		border-color: var(--color-accent-border);
+		background:
+			radial-gradient(120% 140% at 100% 0%, var(--color-accent-soft), transparent 60%),
+			var(--color-surface);
+	}
+
+	.compare__item--accent .compare__icon {
+		border-color: var(--color-accent-border);
+	}
+
+	.compare__item--accent .compare__icon :global(.icon) {
+		color: var(--color-accent-strong);
+	}
+
+	.compare__eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin: 0;
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-medium);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.compare__item h2 {
+		font-size: var(--font-size-18);
+		line-height: var(--line-height-heading);
+	}
+
+	.card-grid__more-link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		transition: color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.card-grid__more-arrow {
+		transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+	}
+
+	.card-grid__more-link:hover {
+		color: var(--color-text-primary);
+	}
+
+	.card-grid__more-link:hover .card-grid__more-arrow {
+		transform: translateX(3px);
+	}
+
+	.rich-text {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 40rem;
+	}
+
+	.rich-text h2 {
+		font-size: var(--font-size-24);
+	}
+
+	.process-grid {
+		position: relative;
+		display: grid;
+		gap: var(--space-4);
+		margin: var(--space-8) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.process-grid__rail {
+		display: none;
+	}
+
+	.process-grid :global(.card) {
+		display: grid;
+		align-content: start;
+		gap: var(--space-3);
+	}
+
+	.process-grid__step {
+		display: inline-grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-6);
+		background: var(--color-bg);
+		color: var(--color-accent-strong);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.process-grid h3 {
+		font-size: var(--font-size-18);
+		line-height: var(--line-height-heading);
+	}
+
+	.deliverables {
+		margin-top: var(--space-10);
+		padding-top: var(--space-8);
+		border-top: 1px solid var(--color-border-subtle);
+	}
+
+	.deliverables__list {
+		display: grid;
+		gap: var(--space-3);
+		margin: var(--space-4) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.deliverables__list li {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+		line-height: var(--line-height-body);
+	}
+
+	.deliverables__list :global(.icon) {
+		flex-shrink: 0;
+		width: 1.125rem;
+		height: 1.125rem;
+		margin-top: 0.15em;
+		color: var(--color-accent-strong);
+	}
+
+	@media (max-width: 767.98px) {
+		/* Mobile refinement v2 (requested separately from the density
+		   pass above): same identity, same content, tighter rhythm.
+		   Every rule below only fires under this query — desktop is
+		   untouched by this block. */
+
+		/* §2/§3 — space between the sticky header and "Capacidades."
+		   `.section--lg`'s shared clamp (Section.astro) is ~80px top
+		   padding on real phone widths; that rule is used by several
+		   other pages/sections too, so instead of touching it globally
+		   this overrides just this page's own hero section via its
+		   scoping class, added specifically for this. The
+		   page-spine-echo (the small line+dot above the eyebrow) and
+		   the page-header's own internal gap are trimmed a little too
+		   — together these are the actual "empty space" the header
+		   section was carrying. */
+		.services-hero-header {
+			padding-top: clamp(2rem, 1.5rem + 2vw, 2.5rem);
+		}
+
+		.page-spine-echo {
+			margin-bottom: var(--space-3);
+		}
+
+		.page-header {
+			gap: var(--space-3);
+		}
+
+		/* §4 — central spine line/signal, connector glows, and the
+		   background grid: all reused global classes, but the actual
+		   elements are written directly in this page's own template
+		   (not inside an imported child component), so Astro scopes
+		   these overrides to only this page's instances — global.css
+		   itself, and every other page, are untouched. ~25-27%
+		   reduction on the line/glow, ~20% on the grid — "reduced
+		   presence," not removed. */
+		.section-spine__line {
+			opacity: 0.22;
+		}
+
+		.section-spine__signal {
+			opacity: 0.7;
+		}
+
+		.section-backdrop {
+			opacity: 0.28;
+		}
+
+		.spine-connector::before {
+			opacity: 0.225;
+		}
+
+		.spine-connector--origin::before {
+			opacity: 0.27;
+		}
+
+		.spine-connector--terminus::before {
+			opacity: 0.3;
+		}
+
+		/* §5/§6 — service rows: further compaction on top of the
+		   earlier density pass (gap/padding-top nudged down one more
+		   token step), plus the two gaps the brief called out
+		   separately — the extra breathing room before the bullet
+		   list, and the space between bullets themselves. */
+		.service-rows {
+			gap: var(--space-5);
+		}
+
+		.service-row {
+			padding-top: var(--space-5);
+		}
+
+		.service-row__points {
+			margin-top: 0;
+			gap: var(--space-1);
+		}
+
+		/* §7 — "Dos áreas, no seis": this section uses the shared
+		   `.section--sm` tier (48px top+bottom on mobile), reused by
+		   other pages too, so overridden here via its own scoping
+		   class rather than touched globally. */
+		.services-areas-intro {
+			padding-block: var(--space-8);
+		}
+
+		/* §8 — comparison cards: ~17% padding reduction (nearest
+		   token step to the requested 10-15%) and a matching trim to
+		   the gap between the two cards. */
+		.compare {
+			gap: var(--space-5);
+		}
+
+		.compare__item {
+			padding: var(--space-5);
+		}
+
+		/* §9 — Proceso cards: Card.astro's own padding is a shared
+		   component default (24px, used everywhere `<Card>` appears),
+		   so this overrides it only within `.process-grid`, the same
+		   `:global(.card)` scoping pattern this file already used for
+		   the grid's own layout rule just above. */
+		.process-grid :global(.card) {
+			padding: var(--space-5);
+		}
+
+		/* §10 — "Qué recibes" list rhythm. */
+		.deliverables__list {
+			gap: var(--space-2);
+		}
+
+		/* §11 — closing CTA: ClosingCta.astro gained an optional
+		   `class` prop for this (additive only — Home/Paquetes/Sobre's
+		   calls don't pass one, so their padding is byte-identical to
+		   before). `text-wrap: balance` avoids an orphaned short second
+		   line if the heading wraps at this width. */
+		:global(.services-closing-cta) {
+			padding-block: var(--space-8);
+		}
+
+		:global(.services-closing-cta) h2 {
+			text-wrap: balance;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.page-header h1 {
+			font-size: var(--font-size-48);
+		}
+
+		.service-row {
+			grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+			align-items: start;
+		}
+
+		.service-row--reverse {
+			direction: rtl;
+		}
+
+		.service-row--reverse > * {
+			direction: ltr;
+		}
+
+		.compare {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.compare__rail {
+			display: block;
+			position: absolute;
+			top: 2.25rem;
+			left: 0;
+			width: 100%;
+			height: 1px;
+			z-index: 0;
+			overflow: visible;
+		}
+
+		.compare__rail-line {
+			stroke: var(--color-border-strong);
+			stroke-width: 3;
+			vector-effect: non-scaling-stroke;
+		}
+
+		.compare__rail-node {
+			display: block;
+			position: absolute;
+			top: 2.25rem;
+			left: 50%;
+			z-index: 1;
+			width: 0.5rem;
+			height: 0.5rem;
+			border-radius: var(--radius-full);
+			background: var(--color-accent-strong);
+			box-shadow:
+				0 0 0 4px var(--color-bg),
+				0 0 12px var(--color-accent-glow);
+			transform: translate(-50%, -50%);
+		}
+
+		.process-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.process-grid {
+			position: relative;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		/* Replaces a static CSS line with an SVG one using the sitewide
+		   .draw-line utility (global.css) — defined early in this
+		   project's visual system but never actually wired up anywhere
+		   until now. Once the row scrolls into view, the connector
+		   visibly draws itself left-to-right instead of just being
+		   present, reading as "a system assembling" rather than a
+		   plain divider rule. */
+		.process-grid__rail {
+			display: block;
+			position: absolute;
+			top: 2.5rem;
+			left: 0;
+			width: 100%;
+			height: 1px;
+			overflow: visible;
+		}
+
+		.process-grid__rail-line {
+			stroke: var(--color-border-strong);
+			stroke-width: 3;
+			vector-effect: non-scaling-stroke;
+		}
+
+		.process-grid > li {
+			position: relative;
+		}
+
+		.process-grid > li::before {
+			content: "";
+			position: absolute;
+			top: 2.5rem;
+			left: 50%;
+			z-index: 1;
+			width: 0.5rem;
+			height: 0.5rem;
+			border-radius: var(--radius-full);
+			background: var(--color-accent-strong);
+			box-shadow:
+				0 0 0 4px var(--color-bg),
+				0 0 12px var(--color-accent-glow);
+			transform: translate(-50%, -50%);
+		}
+	}
+</style>

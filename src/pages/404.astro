@@ -1,0 +1,138 @@
+---
+// Desktop/technical audit: no custom 404 existed, so a mistyped or
+// broken link fell through to Astro's own generic default error page —
+// plain, unstyled, English ("404: Not Found") — the one place on the
+// whole site that broke the "cuidada y profesional" standard on
+// contact. Built from the same Section/Container/BaseLayout pattern
+// every other page already uses (see contacto.astro), not a new
+// pattern: still returns a real HTTP 404 (Astro serves this file's
+// status for any unmatched route automatically), just with the site's
+// own chrome instead of the framework default.
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import Section from "../components/layout/Section.astro";
+import Container from "../components/layout/Container.astro";
+import Button from "../components/ui/Button.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const nextPaths = [
+	{ label: "Inicio", href: "/" },
+	{ label: "Servicios", href: "/servicios" },
+	{ label: "Paquetes", href: "/paquetes" },
+	{ label: "Sobre YSWorks", href: "/sobre" },
+];
+---
+
+<BaseLayout
+	title="Página no encontrada"
+	description="Esta página no existe o se ha movido. Encuentra lo que buscas desde el inicio de YSWorks."
+	noindex
+>
+	<Navbar slot="header" />
+
+	<Section spacing="lg">
+		<Container size="lg">
+			<div class="page-header">
+				<span class="page-spine-echo" aria-hidden="true">
+					<span class="page-spine-echo__line"></span>
+					<span class="pulse-dot"></span>
+				</span>
+				<p class="section-eyebrow">Error 404</p>
+				<h1>Esta página no existe</h1>
+				<p>
+					El enlace puede estar roto o la página se ha movido.
+					Elige a dónde ir desde aquí.
+				</p>
+			</div>
+		</Container>
+	</Section>
+
+	<Section spacing="sm" class="section--continuity">
+		<div class="section-backdrop section-backdrop--fade-both" aria-hidden="true"></div>
+		<Container size="md">
+			<div class="next-paths reveal-on-scroll">
+				<p class="section-eyebrow">Ir a</p>
+				<div class="next-paths__links">
+					{
+						nextPaths.map((item) => (
+							<a class="next-paths__link" href={item.href}>
+								<span>{item.label}</span>
+								<span class="next-paths__arrow" aria-hidden="true">&rarr;</span>
+							</a>
+						))
+					}
+				</div>
+				<div class="next-paths__cta">
+					<Button href="/" variant="primary" size="sm">Volver al inicio</Button>
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<Footer slot="footer" />
+</BaseLayout>
+
+<style>
+	.page-header {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 40rem;
+	}
+
+	.page-header h1 {
+		font-size: var(--font-size-32);
+		line-height: var(--line-height-tight);
+	}
+
+	.page-header p {
+		font-size: var(--font-size-18);
+		color: var(--color-text-secondary);
+	}
+
+	.next-paths__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin-top: var(--space-4);
+	}
+
+	.next-paths__link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-full);
+		padding: var(--space-2) var(--space-4);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		transition:
+			color var(--motion-duration-fast) var(--motion-ease-standard),
+			border-color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.next-paths__arrow {
+		transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+	}
+
+	.next-paths__link:hover,
+	.next-paths__link:focus-visible {
+		color: var(--color-text-primary);
+		border-color: var(--color-accent-border);
+	}
+
+	.next-paths__link:hover .next-paths__arrow,
+	.next-paths__link:focus-visible .next-paths__arrow {
+		transform: translateX(3px);
+	}
+
+	.next-paths__cta {
+		margin-top: var(--space-6);
+	}
+
+	@media (min-width: 768px) {
+		.page-header h1 {
+			font-size: var(--font-size-48);
+		}
+	}
+</style>

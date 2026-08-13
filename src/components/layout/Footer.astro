@@ -1,0 +1,240 @@
+---
+import Container from "./Container.astro";
+
+const currentYear = new Date().getFullYear();
+
+/* "Inicio" is intentionally not listed anywhere in the footer either
+   — the brand mark two rows up already links to "/", matching the
+   header's brand-as-Home decision (see Navbar.astro). Repeating it
+   here would be the same redundancy in a different place. */
+const explorarGroup = [
+	{ label: "Servicios", href: "/servicios" },
+	{ label: "Paquetes", href: "/paquetes" },
+	{ label: "Contacto", href: "/contacto" },
+];
+
+const ysworksGroup = [
+	{ label: "Sobre YSWorks", href: "/sobre" },
+	{ label: "Área clientes", href: "/area-clientes" },
+];
+
+const legalGroup = [{ label: "Legal", href: "/legal" }];
+---
+
+<footer class="footer">
+	<span class="footer__spine-node" aria-hidden="true"></span>
+	<Container size="xl">
+		<div class="footer__grid">
+			<div class="footer__brand">
+				<div class="footer__brand-row">
+					<img
+						class="footer__lockup"
+						src="/brand/final/ysworks-logo-horizontal-web-color.png"
+						width="878"
+						height="195"
+						alt="YSWorks"
+					/>
+				</div>
+				<p class="footer__descriptor">
+					Automatización práctica con IA y sistemas web,
+					dirigida por Yeredey Suárez.
+				</p>
+			</div>
+
+			<nav class="footer__group" aria-label="Explorar">
+				<p class="footer__group-label">Explorar</p>
+				<ul>
+					{
+						explorarGroup.map((link) => (
+							<li>
+								<a class="footer__link" href={link.href}>
+									{link.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+
+			<nav class="footer__group" aria-label="YSWorks">
+				<p class="footer__group-label">YSWorks</p>
+				<ul>
+					{
+						ysworksGroup.map((link) => (
+							<li>
+								<a class="footer__link" href={link.href}>
+									{link.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+
+			<nav class="footer__group" aria-label="Legal">
+				<p class="footer__group-label">Legal</p>
+				<ul>
+					{
+						legalGroup.map((link) => (
+							<li>
+								<a class="footer__link" href={link.href}>
+									{link.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</div>
+
+		<div class="footer__bottom">
+			<p class="footer__text">&copy; {currentYear} YSWORKS</p>
+		</div>
+	</Container>
+</footer>
+
+<style>
+	.footer {
+		position: relative;
+		padding-block: var(--space-10) var(--space-6);
+	}
+
+	.footer::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto 0;
+		height: 1px;
+		background: linear-gradient(
+			90deg,
+			transparent,
+			var(--color-border-strong),
+			transparent
+		);
+	}
+
+	.footer__spine-node {
+		position: absolute;
+		top: -0.25rem;
+		left: 50%;
+		z-index: 1;
+		width: 0.5rem;
+		height: 0.5rem;
+		transform: translateX(-50%);
+		border-radius: var(--radius-full);
+		background: var(--color-accent-strong);
+		box-shadow: 0 0 0 5px var(--color-accent-soft);
+		animation: scene-pulse 2600ms ease-in-out infinite;
+		pointer-events: none;
+	}
+
+	.footer__grid {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.footer__brand {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 20rem;
+	}
+
+	.footer__brand-row {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.footer__lockup {
+		height: 2.5rem;
+		width: auto;
+		flex-shrink: 0;
+	}
+
+	.footer__descriptor {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--font-size-14);
+		line-height: var(--line-height-body);
+	}
+
+	.footer__group-label {
+		margin: 0 0 var(--space-3);
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-medium);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.footer__group ul {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.footer__link {
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		line-height: var(--line-height-ui);
+		transition: color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.footer__link:hover,
+	.footer__link:focus-visible {
+		color: var(--color-text-primary);
+	}
+
+	.footer__bottom {
+		margin-top: var(--space-8);
+		padding-top: var(--space-6);
+		border-top: 1px solid var(--color-border-subtle);
+	}
+
+	.footer__text {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--font-size-14);
+		line-height: var(--line-height-ui);
+	}
+
+	/* Servicios mobile refinement pass: below 640px the grid is a
+	   single stacked column (brand block, then each link group full-
+	   width) — three inter-group gaps at the base --space-8(32px) plus
+	   the outer --space-10/--space-6 block padding and the --bottom
+	   block's own 32px/24px added up to a footer noticeably taller
+	   than its content needed. This is a shared, sitewide component
+	   (every page uses the same Footer), so the reduction applies
+	   everywhere — flagged in the deliverable as the one item in this
+	   pass that couldn't stay Servicios-only by construction. Same
+	   structure, same links, same copy — just less air between them. */
+	@media (max-width: 639.98px) {
+		.footer {
+			padding-block: var(--space-8) var(--space-5);
+		}
+
+		.footer__grid {
+			gap: var(--space-6);
+		}
+
+		.footer__group-label {
+			margin-bottom: var(--space-2);
+		}
+
+		.footer__bottom {
+			margin-top: var(--space-6);
+			padding-top: var(--space-4);
+		}
+	}
+
+	@media (min-width: 640px) {
+		.footer__grid {
+			grid-template-columns:
+				minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 0.7fr)
+				minmax(0, 0.5fr);
+			gap: var(--space-6);
+		}
+	}
+</style>

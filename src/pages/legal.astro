@@ -1,0 +1,132 @@
+---
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import Section from "../components/layout/Section.astro";
+import Container from "../components/layout/Container.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Legal" description="Aviso legal y de privacidad de YSWorks.">
+	<Navbar slot="header" />
+
+	<Section spacing="lg">
+		<Container size="lg">
+			<div class="page-header">
+				<span class="page-spine-echo" aria-hidden="true">
+					<span class="page-spine-echo__line"></span>
+					<span class="pulse-dot"></span>
+				</span>
+				<p class="section-eyebrow">Aviso legal</p>
+				<h1>Legal</h1>
+			</div>
+		</Container>
+	</Section>
+
+	<Section spacing="sm" class="section--continuity">
+		<div class="section-backdrop section-backdrop--top" aria-hidden="true"></div>
+		<Container size="md">
+			<div class="rich-text corner-frame depth-card">
+				<div class="rich-text__bar">
+					<img
+						class="rich-text__mark"
+						src="/brand/final/ysworks-monogram-approved-color.png"
+						width="76"
+						height="40"
+						alt=""
+					/>
+					<span class="rich-text__bar-label">
+						<span class="pulse-dot" aria-hidden="true"></span>
+						Información actualizada
+					</span>
+				</div>
+				<p>
+					YSWorks es la marca profesional de Yeredey Suárez. Este
+					sitio ofrece información sobre sus áreas de trabajo y
+					permite iniciar conversaciones sobre posibles proyectos.
+					La información publicada no constituye por sí misma una
+					oferta contractual ni permite formalizar pagos o
+					contrataciones directamente desde la web.
+				</p>
+
+				<p>
+					Este sitio no utiliza analítica, cookies de seguimiento,
+					ni formularios que recojan datos personales. Cualquier
+					dato compartido por contacto directo se usa únicamente
+					para responder a esa comunicación y no se comparte con
+					terceros.
+				</p>
+
+				<p>
+					Para cualquier consulta, ver la página de <a href="/contacto">Contacto</a>.
+				</p>
+			</div>
+		</Container>
+	</Section>
+
+	<Footer slot="footer" />
+</BaseLayout>
+
+<style>
+	.page-header {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 40rem;
+	}
+
+	.page-header h1 {
+		font-size: var(--font-size-32);
+		line-height: var(--line-height-tight);
+	}
+
+	.rich-text {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 40rem;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-16);
+		background: var(--color-surface);
+		padding: var(--space-6);
+	}
+
+	.rich-text a {
+		color: var(--color-text-primary);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.rich-text__bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding-bottom: var(--space-4);
+		border-bottom: 1px solid var(--color-border-subtle);
+	}
+
+	.rich-text__mark {
+		height: 1.25rem;
+		width: auto;
+		opacity: 0.85;
+	}
+
+	.rich-text__bar-label {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	@media (min-width: 768px) {
+		.page-header h1 {
+			font-size: var(--font-size-48);
+		}
+
+		.rich-text {
+			padding: var(--space-8);
+		}
+	}
+</style>

@@ -1,0 +1,897 @@
+---
+import Container from "./Container.astro";
+import Button from "../ui/Button.astro";
+import Icon from "../ui/Icon.astro";
+
+const primaryItems = [
+	{ label: "Servicios", href: "/servicios" },
+	{ label: "Paquetes", href: "/paquetes" },
+];
+
+const moreItems = [
+	{ label: "Sobre YSWorks", href: "/sobre" },
+	{ label: "Contacto", href: "/contacto" },
+	{ label: "Legal", href: "/legal" },
+];
+
+const mobileGroups = [
+	{
+		label: "Principal",
+		items: primaryItems,
+	},
+	{
+		label: "Más",
+		items: moreItems,
+	},
+];
+---
+
+<header class="navbar">
+	<Container size="xl">
+		<nav class="navbar__inner" aria-label="Principal">
+			<a class="navbar__brand" href="/" aria-label="YSWorks — inicio">
+				<img
+					class="navbar__lockup"
+					src="/brand/final/ysworks-logo-horizontal-web-color.png"
+					width="878"
+					height="195"
+					alt="YSWorks"
+				/>
+			</a>
+
+			<ul class="navbar__primary" aria-label="Navegación principal">
+				{
+					primaryItems.map((item) => (
+						<li>
+							<a class="navbar__link" href={item.href}>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+				<li class="navbar__more">
+					<details class="navbar__dropdown">
+						<summary class="navbar__dropdown-toggle">
+							<span>Más</span>
+							<Icon name="chevron-down" />
+						</summary>
+						<ul class="navbar__dropdown-menu">
+							{
+								moreItems.map((item) => (
+									<li>
+										<a class="navbar__dropdown-link" href={item.href}>
+											{item.label}
+										</a>
+									</li>
+								))
+							}
+						</ul>
+					</details>
+				</li>
+				<li class="navbar__cta">
+					<Button href="/area-clientes" variant="primary" size="sm">
+						Área clientes
+					</Button>
+				</li>
+			</ul>
+
+			<details class="navbar__menu">
+				<summary class="navbar__toggle" aria-label="Abrir menú de navegación">
+					<span class="navbar__toggle-icon" aria-hidden="true">
+						<span></span>
+						<span></span>
+					</span>
+					<span class="navbar__toggle-label">Menú</span>
+				</summary>
+				<div class="navbar__mobile-panel">
+					{
+						mobileGroups.map((group) => (
+							<div class="navbar__group">
+								<p class="navbar__group-label">{group.label}</p>
+								<ul>
+									{group.items.map((item) => (
+										<li>
+											<a class="navbar__link" href={item.href}>
+												{item.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+					<div class="navbar__mobile-cta">
+						<Button href="/area-clientes" variant="primary" size="sm">
+							Área clientes
+						</Button>
+					</div>
+				</div>
+			</details>
+		</nav>
+	</Container>
+</header>
+
+<div class="navbar-float" id="navbar-float" inert>
+	<a
+		class="navbar-float__brand"
+		href="/"
+		id="navbar-float-brand"
+		aria-label="YSWorks — inicio"
+	>
+		<img
+			class="navbar-float__lockup"
+			src="/brand/final/ysworks-logo-horizontal-web-color.png"
+			width="878"
+			height="195"
+			alt="YSWorks"
+		/>
+	</a>
+	<button
+		type="button"
+		class="navbar-float__toggle"
+		id="navbar-float-toggle"
+		aria-label="Abrir menú de navegación"
+		aria-expanded="false"
+	>
+		<span class="navbar__toggle-icon navbar-float__toggle-icon" aria-hidden="true">
+			<span></span>
+			<span></span>
+		</span>
+		<span class="navbar__toggle-label">Menú</span>
+	</button>
+</div>
+
+<script>
+	// the compact floating bar: shows it once the original header has
+	// scrolled out of view, hides it while actively scrolling down,
+	// reveals it immediately on any upward scroll, and brings it back
+	// automatically after the page has been still for a moment — so
+	// reading never permanently costs access to navigation. No library;
+	// a single passive scroll listener batched through
+	// requestAnimationFrame, plus one IntersectionObserver, is all this
+	// needs.
+	(function () {
+		const originalNavbar = document.querySelector<HTMLElement>(".navbar");
+		const floatBar = document.getElementById("navbar-float");
+		const floatToggle = document.getElementById("navbar-float-toggle");
+		const floatBrand = document.getElementById("navbar-float-brand");
+		const menuDetails = document.querySelector<HTMLDetailsElement>(".navbar__menu");
+		// Desktop-only "Más" dropdown — separate <details>, native click-
+		// to-toggle already worked, but nothing closed it on Escape or on
+		// an outside click (desktop audit: confirmed via direct testing,
+		// not assumed — it stayed open until its own <summary> was
+		// clicked again). Both behaviors added below, next to the
+		// equivalent handling this file already has for menuDetails.
+		const dropdownDetails =
+			document.querySelector<HTMLDetailsElement>(".navbar__dropdown");
+
+		if (!originalNavbar || !floatBar || !floatToggle || !floatBrand || !menuDetails) {
+			return;
+		}
+
+		// Ignore scroll deltas smaller than this — real 1-2px jitter
+		// (subpixel rendering, iOS rubber-banding at rest) must never
+		// flip the visible/hidden state.
+		const DIRECTION_THRESHOLD = 8;
+		// Estado E: how long the page must sit still before the bar
+		// reappears on its own.
+		const IDLE_DELAY = 600;
+
+		let headerVisible = true;
+		let lastY = window.scrollY;
+		let ticking = false;
+		let idleTimer: ReturnType<typeof setTimeout> | null = null;
+		let floatVisible = false;
+
+		const prefersReducedMotion = () =>
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+		function setFloatVisible(visible: boolean) {
+			if (visible === floatVisible) return;
+			floatVisible = visible;
+			floatBar!.classList.toggle("is-visible", visible);
+			floatBar!.toggleAttribute("inert", !visible);
+			document.body.dataset.navFloat = visible ? "visible" : "hidden";
+		}
+
+		function clearIdleTimer() {
+			if (idleTimer !== null) {
+				clearTimeout(idleTimer);
+				idleTimer = null;
+			}
+		}
+
+		function scheduleIdleReveal() {
+			clearIdleTimer();
+			idleTimer = setTimeout(() => {
+				idleTimer = null;
+				if (!headerVisible) setFloatVisible(true);
+			}, IDLE_DELAY);
+		}
+
+		// Estado B/C/D eligibility gate: the floating bar only ever
+		// engages once the real header is no longer intersecting the
+		// viewport. When it comes back into view (user returned to the
+		// top, or an in-page anchor jumped there), the floating bar
+		// drops out immediately regardless of scroll direction — there
+		// is never a moment with both visible at once.
+		// Bug found via testing, not reasoning from source: a reload (or
+		// deep link) landing already scrolled past the header used to
+		// leave the visitor with NO navigation at all — the observer's
+		// initial callback (IntersectionObserver always fires once
+		// immediately on `.observe()`) correctly set `headerVisible =
+		// false`, but nothing then acted on that; the idle-reveal timer
+		// was only ever armed from inside `onScroll`, which never fires
+		// on page load. Arming it here too means "the header isn't
+		// visible" always schedules Estado E's reveal, whether that
+		// state was reached by scrolling or by loading straight into it.
+		const headerObserver = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) headerVisible = entry.isIntersecting;
+				if (headerVisible) {
+					clearIdleTimer();
+					setFloatVisible(false);
+				} else {
+					scheduleIdleReveal();
+				}
+			},
+			{ threshold: 0 },
+		);
+		headerObserver.observe(originalNavbar);
+
+		function onScroll() {
+			if (ticking) return;
+			ticking = true;
+			requestAnimationFrame(() => {
+				ticking = false;
+				const y = window.scrollY;
+
+				// Never fight the user while the shared menu is open —
+				// Estado 9 (§9 of the brief).
+				if (menuDetails!.open) {
+					lastY = y;
+					return;
+				}
+
+				// Bug found via testing (only reproduced reliably under
+				// prefers-reduced-motion, but the root cause isn't
+				// motion-specific): `lastY` used to update ONLY inside
+				// the threshold-crossing branch below, so while the
+				// header was still visible it never moved — it could sit
+				// at its page-load value indefinitely. The instant the
+				// header exited the viewport, the next scroll event
+				// computed its delta against that stale, possibly very
+				// old position, producing a huge bogus value that could
+				// read as "scrolling down" even while the user was
+				// actively scrolling up. Keeping `lastY` continuously
+				// fresh while the header is still visible (the "doesn't
+				// matter yet" zone) means the first delta computed once
+				// it stops being visible is always small and correct —
+				// the accumulate-then-reset behavior below, which is the
+				// actual point of the threshold, is untouched.
+				if (!headerVisible) {
+					const delta = y - lastY;
+					if (Math.abs(delta) >= DIRECTION_THRESHOLD) {
+						setFloatVisible(delta < 0); // delta<0 = scrolling up
+						lastY = y;
+					}
+					scheduleIdleReveal();
+				} else {
+					lastY = y;
+				}
+			});
+		}
+
+		window.addEventListener("scroll", onScroll, { passive: true });
+
+		// The floating toggle drives the SAME <details> the original
+		// header's <summary> does — one menu, one piece of state, two
+		// entry points. The `toggle` event (fires for either trigger)
+		// keeps this button's aria-expanded in sync even if the panel
+		// were ever closed some other way.
+		floatToggle.addEventListener("click", () => {
+			menuDetails!.open = !menuDetails!.open;
+		});
+
+		menuDetails.addEventListener("toggle", () => {
+			const isOpen = menuDetails!.open;
+			floatToggle!.setAttribute("aria-expanded", String(isOpen));
+			if (isOpen) {
+				// Covers the edge case of the menu being opened from the
+				// original header while already past the eligibility
+				// threshold (e.g. via keyboard focus) — keep the floating
+				// bar visible/reachable for the duration, per §9.
+				clearIdleTimer();
+				if (!headerVisible) setFloatVisible(true);
+			}
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape") return;
+			if (menuDetails!.open) menuDetails!.open = false;
+			if (dropdownDetails?.open) dropdownDetails.open = false;
+		});
+
+		if (dropdownDetails) {
+			document.addEventListener("click", (event) => {
+				if (
+					dropdownDetails.open &&
+					!dropdownDetails.contains(event.target as Node)
+				) {
+					dropdownDetails.open = false;
+				}
+			});
+		}
+
+		// Logo: normal navigation to "/" from any other route. From
+		// Home itself, return to the top instead of a same-page reload —
+		// reusing the site's own smooth-scroll convention
+		// (html { scroll-behavior: smooth } in global.css) but resolved
+		// explicitly here since `Element.scrollTo({ behavior: "smooth" })`
+		// does not automatically defer to that CSS property or to
+		// prefers-reduced-motion on its own.
+		floatBrand.addEventListener("click", (event) => {
+			const path = window.location.pathname;
+			if (path === "/" || path === "") {
+				event.preventDefault();
+				window.scrollTo({
+					top: 0,
+					behavior: prefersReducedMotion() ? "auto" : "smooth",
+				});
+			}
+		});
+	})();
+</script>
+
+<style>
+	.navbar {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+	}
+
+	.navbar::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--color-bg-translucent);
+		backdrop-filter: blur(16px);
+	}
+
+	.navbar::after {
+		content: "";
+		position: absolute;
+		inset: auto 0 0 0;
+		height: 1px;
+		background: linear-gradient(
+			90deg,
+			transparent,
+			var(--color-accent-border),
+			transparent
+		);
+	}
+
+	.navbar__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-6);
+		min-height: 5.25rem;
+	}
+
+	.navbar__brand {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-3);
+		border-radius: var(--radius-6);
+		color: var(--color-text-primary);
+		font-weight: var(--font-weight-semibold);
+		line-height: var(--line-height-ui);
+	}
+
+	.navbar__lockup {
+		height: 3.25rem;
+		width: auto;
+		flex-shrink: 0;
+		transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+	}
+
+	.navbar__brand:hover .navbar__lockup {
+		transform: translateY(-1px) scale(1.03);
+	}
+
+	/* Desktop is the unqueried default for the primary nav, and the
+	   narrow-viewport layout below is the override (instead of the
+	   more common mobile-first pattern) — see the standing "fail-open
+	   CSS" note further down. This means the nav's always-applicable
+	   default is "primary links + Más dropdown visible inline, mobile
+	   toggle hidden": if a narrow-viewport media query ever fails to
+	   match for any reason, the failure mode is a cramped desktop nav
+	   on a small screen, never an empty header with no way to
+	   navigate. The footer repeats every link this header exposes
+	   (plus Legal), so it also serves as a link-reachability safety
+	   net independent of any header/menu state. */
+	.navbar__primary {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.navbar__link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2rem;
+		border-radius: var(--radius-6);
+		color: var(--color-text-muted);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		line-height: var(--line-height-ui);
+		padding-inline: var(--space-3);
+		transition:
+			background-color var(--motion-duration-fast) var(--motion-ease-standard),
+			color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.navbar__link:hover,
+	.navbar__link:focus-visible {
+		background: var(--color-surface);
+		color: var(--color-text-primary);
+	}
+
+	.navbar__more {
+		position: relative;
+	}
+
+	.navbar__dropdown-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		min-height: 2rem;
+		border-radius: var(--radius-6);
+		padding-inline: var(--space-3);
+		color: var(--color-text-muted);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		line-height: var(--line-height-ui);
+		cursor: pointer;
+		list-style: none;
+		user-select: none;
+		transition:
+			background-color var(--motion-duration-fast) var(--motion-ease-standard),
+			color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.navbar__dropdown-toggle::-webkit-details-marker {
+		display: none;
+	}
+
+	.navbar__dropdown-toggle::marker {
+		content: "";
+	}
+
+	.navbar__dropdown-toggle:hover,
+	.navbar__dropdown-toggle:focus-visible {
+		background: var(--color-surface);
+		color: var(--color-text-primary);
+	}
+
+	.navbar__dropdown-toggle :global(.icon) {
+		width: 0.875rem;
+		height: 0.875rem;
+		transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.navbar__dropdown[open] .navbar__dropdown-toggle :global(.icon) {
+		transform: rotate(180deg);
+	}
+
+	.navbar__dropdown-menu {
+		display: none;
+	}
+
+	.navbar__dropdown[open] .navbar__dropdown-menu {
+		display: grid;
+		position: absolute;
+		top: calc(100% + var(--space-2));
+		right: 0;
+		z-index: 30;
+		min-width: 11rem;
+		gap: var(--space-1);
+		margin: 0;
+		padding: var(--space-2);
+		list-style: none;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-8);
+		background: var(--color-surface-elevated);
+		box-shadow:
+			0 1px 2px rgb(0 0 0 / 0.4),
+			0 24px 48px -12px rgb(0 0 0 / 0.55),
+			0 0 0 1px rgb(255 255 255 / 0.02) inset;
+		animation: mobile-panel-in 180ms var(--motion-ease-emphasized) both;
+	}
+
+	.navbar__dropdown-link {
+		display: flex;
+		align-items: center;
+		min-height: 2rem;
+		border-radius: var(--radius-6);
+		padding-inline: var(--space-3);
+		color: var(--color-text-muted);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		transition:
+			background-color var(--motion-duration-fast) var(--motion-ease-standard),
+			color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.navbar__dropdown-link:hover,
+	.navbar__dropdown-link:focus-visible {
+		background: var(--color-surface);
+		color: var(--color-text-primary);
+	}
+
+	.navbar__cta {
+		margin-left: var(--space-2);
+	}
+
+	.navbar__cta :global(.button) {
+		width: auto;
+	}
+
+	.navbar__toggle {
+		/* Hidden by default (desktop-first default). */
+		display: none;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: 2.25rem;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-6);
+		padding-inline: var(--space-3);
+		color: var(--color-text-primary);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		line-height: 1;
+		cursor: pointer;
+		list-style: none;
+		user-select: none;
+		transition: border-color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.navbar__toggle::-webkit-details-marker {
+		display: none;
+	}
+
+	.navbar__toggle::marker {
+		content: "";
+	}
+
+	.navbar__toggle:hover {
+		border-color: var(--color-border-strong);
+	}
+
+	.navbar__menu[open] .navbar__toggle {
+		border-color: var(--color-accent-border);
+		background: var(--color-accent-soft);
+		color: var(--color-text-primary);
+	}
+
+	.navbar__toggle-icon {
+		position: relative;
+		display: inline-flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.25rem;
+		width: 0.9rem;
+		height: 0.7rem;
+	}
+
+	.navbar__toggle-icon span {
+		display: block;
+		height: 1.5px;
+		border-radius: var(--radius-full);
+		background: currentColor;
+		transition:
+			transform var(--motion-duration-base) var(--motion-ease-standard),
+			opacity var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.navbar__menu[open] .navbar__toggle-icon span:first-child {
+		transform: translateY(0.35rem) rotate(45deg);
+	}
+
+	.navbar__menu[open] .navbar__toggle-icon span:last-child {
+		transform: translateY(-0.35rem) rotate(-45deg);
+	}
+
+	.navbar__mobile-panel {
+		display: none;
+	}
+
+	.navbar__mobile-cta :global(.button) {
+		width: 100%;
+	}
+
+	.navbar-float {
+		position: fixed;
+		top: calc(env(safe-area-inset-top, 0px) + var(--space-2));
+		left: var(--space-4);
+		right: var(--space-4);
+		z-index: 25;
+		display: none;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		min-height: 3.75rem;
+		padding-inline: var(--space-4);
+		border: 1px solid var(--color-accent-border);
+		border-radius: var(--radius-16);
+		background: var(--color-bg-translucent);
+		backdrop-filter: blur(16px);
+		box-shadow:
+			0 1px 2px rgb(0 0 0 / 0.4),
+			0 24px 48px -12px rgb(0 0 0 / 0.55),
+			0 0 0 1px rgb(255 255 255 / 0.02) inset;
+		opacity: 0;
+		transform: translateY(-10px) scale(0.98);
+		transform-origin: top center;
+		pointer-events: none;
+		transition:
+			opacity 180ms var(--motion-ease-emphasized),
+			transform 180ms var(--motion-ease-emphasized);
+	}
+
+	.navbar-float.is-visible {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		pointer-events: auto;
+		transition:
+			opacity 280ms var(--motion-ease-standard),
+			transform 280ms var(--motion-ease-standard);
+	}
+
+	@media (min-width: 640px) and (max-width: 859.98px) {
+		.navbar-float {
+			max-width: 30rem;
+			margin-inline: auto;
+		}
+	}
+
+	.navbar-float__brand {
+		display: inline-flex;
+		align-items: center;
+		min-width: 0;
+	}
+
+	.navbar-float__lockup {
+		height: 1.875rem;
+		width: auto;
+		flex-shrink: 0;
+	}
+
+	.navbar-float__toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		flex-shrink: 0;
+		min-height: 2.25rem;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-6);
+		padding-inline: var(--space-3);
+		background: transparent;
+		color: var(--color-text-primary);
+		font-family: inherit;
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		line-height: 1;
+		cursor: pointer;
+		transition: border-color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.navbar-float__toggle:hover {
+		border-color: var(--color-border-strong);
+	}
+
+	.navbar-float__toggle[aria-expanded="true"] {
+		border-color: var(--color-accent-border);
+		background: var(--color-accent-soft);
+	}
+
+	/* Same hamburger-to-X morph as the original toggle
+	   (.navbar__toggle-icon span rules above), just gated on this
+	   button's own aria-expanded state instead of a `<details>[open]`
+	   ancestor selector — the icon markup/base styling is the same
+	   reused class, only the open-state trigger differs since this is
+	   a real <button> synced to the shared <details> by script, not a
+	   native <summary>. */
+	.navbar-float__toggle[aria-expanded="true"] .navbar-float__toggle-icon span:first-child {
+		transform: translateY(0.35rem) rotate(45deg);
+	}
+
+	.navbar-float__toggle[aria-expanded="true"] .navbar-float__toggle-icon span:last-child {
+		transform: translateY(-0.35rem) rotate(-45deg);
+	}
+
+	/* The shared mobile menu panel is positioned `absolute` relative to
+	   the original sticky header by default (see the long comment on
+	   .navbar__toggle above) — correct when opened from there, but
+	   meaningless once that header has scrolled out of view, which is
+	   exactly when the floating trigger is the one in use. This
+	   override only applies while the floating bar is the active
+	   entry point (a state the scroll-controller script sets on
+	   <body>), repositioning the SAME panel — same content, same
+	   drawer styling — to anchor under the floating bar instead. */
+	body[data-nav-float="visible"] .navbar__menu[open] .navbar__mobile-panel {
+		position: fixed;
+		top: calc(env(safe-area-inset-top, 0px) + var(--space-2) + 3.75rem + var(--space-2));
+		right: var(--space-4);
+		left: var(--space-4);
+		max-height: calc(
+			100svh - env(safe-area-inset-top, 0px) - var(--space-2) - 3.75rem - var(--space-2) -
+				var(--space-4)
+		);
+		border-top: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-16);
+	}
+
+	/* Top-level, not nested inside a media query — used by both the
+	   mobile panel (max-width: 859.98px block below) and the desktop
+	   Más dropdown (min-width: unqueried default, above). @keyframes
+	   nested inside @media are only reliably referenceable from rules
+	   inside that same conditional group under current CSS scoping
+	   semantics; keeping this one unscoped avoids depending on that. */
+	@keyframes mobile-panel-in {
+		from {
+			opacity: 0;
+			transform: translateY(-6px);
+		}
+
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@media (max-width: 859.98px) {
+		.navbar__primary {
+			display: none;
+		}
+
+		.navbar__toggle {
+			display: inline-flex;
+		}
+
+		.navbar-float {
+			display: flex;
+		}
+
+		/* Same two-layer shadow language as .depth-card sitewide
+		   (global.css) instead of the flatter --shadow-overlay alone,
+		   plus a thin accent-tinted top hairline matching the header's
+		   own bottom divider — so the open panel reads as part of the
+		   same premium system, not a generic dropdown, and a short
+		   entrance animation (not just an instant display:none→grid
+		   jump) so opening it feels like a deliberate reveal. Animation
+		   only, not transition, because `display` can't be transitioned
+		   reliably cross-browser — `animation` runs correctly the
+		   moment the element is painted regardless. */
+		.navbar__menu[open] .navbar__mobile-panel {
+			display: grid;
+			gap: var(--space-3);
+			position: absolute;
+			top: 100%;
+			right: 0;
+			left: 0;
+			z-index: 30;
+			max-height: calc(100svh - 100%);
+			overflow-y: auto;
+			padding: var(--space-4);
+			border: 1px solid var(--color-border-subtle);
+			border-top: none;
+			border-radius: 0 0 var(--radius-16) var(--radius-16);
+			background: var(--color-surface-elevated);
+			box-shadow:
+				0 1px 2px rgb(0 0 0 / 0.4),
+				0 24px 48px -12px rgb(0 0 0 / 0.55),
+				0 0 0 1px rgb(255 255 255 / 0.02) inset;
+			animation: mobile-panel-in 220ms var(--motion-ease-emphasized) both;
+		}
+
+		.navbar__group {
+			display: grid;
+			gap: var(--space-1);
+		}
+
+		.navbar__group + .navbar__group {
+			padding-top: var(--space-3);
+			border-top: 1px solid var(--color-border-subtle);
+		}
+
+		.navbar__group-label {
+			margin: 0;
+			padding-inline: var(--space-3);
+			color: var(--color-text-muted);
+			font-family: var(--font-mono);
+			font-size: var(--font-size-12);
+			font-weight: var(--font-weight-medium);
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+		}
+
+		.navbar__group ul {
+			display: grid;
+			gap: var(--space-1);
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.navbar__mobile-cta {
+			padding-top: var(--space-3);
+			border-top: 1px solid var(--color-border-subtle);
+		}
+	}
+
+	/* Below this width the 3.25rem lockup plus the menu toggle can
+	   crowd the header on real narrow phones (~320-360px) — step the
+	   logo back down rather than let it overflow or collide. */
+	@media (max-width: 420px) {
+		.navbar__lockup {
+			height: 2.5rem;
+		}
+
+		/* Servicios mobile refinement pass: extra safety margin against
+		   logo/toggle collision on real narrow phones (~375-390px).
+		   Math at 375px already showed comfortable clearance (logo
+		   ~180px + gap 24px + toggle ~81px ≈ 285px against ~335px
+		   available), but this trims the toggle's own padding a touch
+		   further as explicit insurance since it can't be screenshotted
+		   in this environment — 8px total width saved, no visual
+		   redesign of the button. */
+		.navbar__toggle {
+			padding-inline: var(--space-2);
+		}
+	}
+
+	@media (min-width: 1280px) {
+		.navbar__inner {
+			min-height: 5.75rem;
+		}
+
+		.navbar__lockup {
+			height: 3.5rem;
+		}
+
+		.navbar__primary {
+			gap: var(--space-6);
+		}
+
+		.navbar__cta {
+			position: relative;
+			margin-left: var(--space-5);
+			padding-left: var(--space-5);
+		}
+
+		.navbar__cta::before {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 0;
+			width: 1px;
+			height: 1.5rem;
+			transform: translateY(-50%);
+			background: var(--color-border-subtle);
+		}
+
+		.navbar__link,
+		.navbar__dropdown-toggle {
+			padding-inline: var(--space-4);
+			font-size: 0.9375rem;
+		}
+	}
+</style>

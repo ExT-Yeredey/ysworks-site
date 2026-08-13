@@ -1,0 +1,650 @@
+---
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import Section from "../components/layout/Section.astro";
+import Container from "../components/layout/Container.astro";
+import Card from "../components/ui/Card.astro";
+import Icon from "../components/ui/Icon.astro";
+import ClosingCta from "../components/ui/ClosingCta.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const groups = [
+	{
+		index: "01",
+		label: "Empieza aquí",
+		variant: "featured" as const,
+		packages: [
+			{
+				index: "01",
+				icon: "window" as const,
+				kind: "Web",
+				title: "Web premium / landing cuidada",
+				solves:
+					"Necesitas una presencia web sólida — una página o sitio pequeño — sin construir un proceso de descubrimiento completo desde cero.",
+				includes: [
+					"Diseño y desarrollo de una página o sitio pequeño",
+					"Sistema de diseño básico: tipografía, color, espaciado",
+					"Rendimiento y accesibilidad cuidados desde el principio",
+					"Entrega del código fuente",
+				],
+				excludes: [
+					"Contenido o copy final (se aporta o se acuerda aparte)",
+					"Fotografía o ilustración original",
+					"Mantenimiento continuo (paquete aparte)",
+				],
+			},
+		],
+	},
+	{
+		index: "02",
+		label: "Shopify",
+		variant: "standard" as const,
+		packages: [
+			{
+				index: "02",
+				icon: "storefront" as const,
+				kind: "Shopify",
+				title: "Configuración de Shopify",
+				solves:
+					"Quieres abrir una tienda Shopify y necesitas que la configuración inicial esté bien hecha, no solo \"funcionando\".",
+				includes: [
+					"Configuración de la tienda y tema base",
+					"Estructura de catálogo",
+					"Páginas esenciales: inicio, producto, checkout estándar de Shopify",
+					"Configuración básica de envío/impuestos según lo definido",
+				],
+				excludes: [
+					"Diseño de marca desde cero",
+					"Migración de catálogos grandes",
+					"Integraciones personalizadas complejas (se evalúan aparte)",
+				],
+			},
+			{
+				index: "03",
+				icon: "storefront" as const,
+				kind: "Shopify",
+				title: "Optimización de Shopify",
+				solves:
+					"Ya tienes una tienda Shopify, pero algo no rinde como debería — velocidad, estructura, o experiencia de compra.",
+				includes: [
+					"Auditoría de rendimiento y estructura",
+					"Recomendaciones priorizadas",
+					"Implementación de las mejoras acordadas",
+				],
+				excludes: [
+					"Rediseño completo de marca",
+					"Garantía de resultados de ventas (depende de factores fuera del sitio)",
+				],
+			},
+		],
+	},
+	{
+		index: "03",
+		label: "Automatización e IA",
+		variant: "standard" as const,
+		packages: [
+			{
+				index: "04",
+				icon: "workflow" as const,
+				kind: "Automatización",
+				title: "Automatización puntual",
+				solves:
+					"Una tarea manual y repetitiva te quita tiempo, y quieres automatizarla sin construir una plataforma completa.",
+				includes: [
+					"Mapeo del proceso actual",
+					"Automatización de la tarea definida",
+					"Documentación de cómo funciona y cómo mantenerla",
+				],
+				excludes: [
+					"Automatización de procesos sin límites claros",
+					"Acceso a sistemas internos de YSWorks (se mantienen privados)",
+				],
+			},
+			{
+				index: "05",
+				icon: "workflow" as const,
+				kind: "IA",
+				title: "Integración de IA en un flujo real",
+				solves:
+					"Quieres que la IA ayude en un flujo de trabajo concreto, no una demostración genérica.",
+				includes: [
+					"Definición del caso de uso",
+					"Límites de datos y privacidad",
+					"Implementación acotada",
+					"Notas de evaluación y comportamiento esperado",
+				],
+				excludes: [
+					"Automatización autónoma sin supervisión humana",
+					"Garantías de comportamiento del modelo",
+				],
+			},
+		],
+	},
+	{
+		index: "04",
+		label: "Cuidado continuo",
+		variant: "compact" as const,
+		packages: [
+			{
+				index: "06",
+				icon: "check" as const,
+				kind: "Auditoría",
+				title: "Auditoría web/sistemas",
+				solves:
+					"Necesitas entender qué está bien y qué no en un sitio o sistema existente antes de decidir qué hacer.",
+				includes: [
+					"Revisión estructurada: rendimiento, accesibilidad, seguridad básica, mantenibilidad",
+					"Informe con hallazgos priorizados",
+				],
+				excludes: [
+					"Implementación de las mejoras (paquete o servicio aparte)",
+					"Pruebas de penetración formales, salvo que se acuerde aparte",
+				],
+			},
+			{
+				index: "07",
+				icon: "check" as const,
+				kind: "Soporte",
+				title: "Mantenimiento / soporte ligero",
+				solves:
+					"Un sitio o sistema ya construido necesita cuidado continuo sin contratar a alguien a tiempo completo.",
+				includes: [
+					"Revisiones periódicas",
+					"Actualizaciones menores",
+					"Disponibilidad para dudas puntuales",
+				],
+				excludes: [
+					"Desarrollo de funciones nuevas (se acuerda aparte)",
+					"Disponibilidad de emergencia 24/7, salvo que se defina explícitamente",
+				],
+			},
+		],
+	},
+];
+---
+
+<BaseLayout
+	title="Paquetes"
+	description="Paquetes de YSWorks: categorías de alcance fijo, todavía sin precio público — disponibles por contacto directo."
+>
+	<Navbar slot="header" />
+
+	<Section spacing="lg">
+		<Container size="lg">
+			<div class="page-header">
+				<span class="page-spine-echo" aria-hidden="true">
+					<span class="page-spine-echo__line"></span>
+					<span class="pulse-dot"></span>
+				</span>
+				<p class="section-eyebrow">Catálogo</p>
+				<h1>Paquetes</h1>
+				<p>
+					Categorías de alcance fijo — qué resuelven, qué pueden
+					incluir, y qué no. Todavía sin precio público: cada
+					paquete se confirma por contacto directo antes de
+					empezar.
+				</p>
+			</div>
+		</Container>
+	</Section>
+
+	<div class="section-spine">
+	<div class="section-spine__line" aria-hidden="true">
+		<span class="section-spine__signal" aria-hidden="true"></span>
+	</div>
+
+	<Section spacing="sm" class="section--continuity">
+		<div class="section-backdrop section-backdrop--top" aria-hidden="true"></div>
+		<div class="spine-connector spine-connector--origin" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="xl">
+			<div class="catalog">
+				{
+					groups.map((group) => (
+						<div class={`package-group package-group--${group.variant}`}>
+							<div class="package-group__heading">
+								<span class="package-group__index">{group.index}</span>
+								<h2>{group.label}</h2>
+							</div>
+							<div class="package-grid">
+								{group.packages.map((pkg, i) => (
+									<Card
+										class={`depth-card corner-frame reveal-on-scroll package-card package-card--${group.variant}`}
+										style={`--reveal-delay: ${i * 60}ms`}
+									>
+										<div class="package-card__header">
+											<span class="package-card__icon">
+												<Icon name={pkg.icon} />
+											</span>
+											<span class="package-card__index">{pkg.index}</span>
+											<span class="package-card__kind">{pkg.kind}</span>
+										</div>
+										<h3>{pkg.title}</h3>
+										<p class="package-solves">{pkg.solves}</p>
+										<p class="card-grid__more package-card__cta">
+											<a class="card-grid__more-link" href="/contacto">
+												<span>Consultar por este paquete</span>
+												<span
+													class="card-grid__more-arrow"
+													aria-hidden="true"
+												>
+													&rarr;
+												</span>
+											</a>
+										</p>
+										<details class="package-card__details">
+											<summary class="package-card__details-summary">
+												<span>Ver qué incluye</span>
+												<Icon name="chevron-down" />
+											</summary>
+											<div class="package-card__lists">
+												<div class="package-list">
+													<p class="package-list__label">Puede incluir</p>
+													<ul>
+														{pkg.includes.map((item) => <li>{item}</li>)}
+													</ul>
+												</div>
+												<div class="package-list package-list--excludes">
+													<p class="package-list__label">No incluye</p>
+													<ul>
+														{pkg.excludes.map((item) => <li>{item}</li>)}
+													</ul>
+												</div>
+											</div>
+										</details>
+									</Card>
+								))}
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</Container>
+	</Section>
+
+	<Section spacing="lg" class="section--continuity">
+		<div class="spine-connector spine-connector--terminus" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="md">
+			<ClosingCta
+				heading="¿Alguno de estos encaja?"
+				body="Escribe mencionando qué paquete te interesa — se confirma alcance y siguiente paso por contacto directo, sin checkout todavía."
+				ctaLabel="Hablar de un paquete"
+			/>
+		</Container>
+	</Section>
+	</div>
+
+	<Footer slot="footer" />
+</BaseLayout>
+
+<style>
+	.page-header {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 44rem;
+	}
+
+	.page-header h1 {
+		font-size: var(--font-size-32);
+		line-height: var(--line-height-tight);
+	}
+
+	.page-header p {
+		font-size: var(--font-size-18);
+	}
+
+	.catalog {
+		display: grid;
+		gap: var(--space-10);
+	}
+
+	.package-group__heading {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-3);
+		margin-bottom: var(--space-4);
+	}
+
+	.package-group__index {
+		color: var(--color-text-disabled);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-semibold);
+		letter-spacing: 0.06em;
+	}
+
+	.package-group__heading h2 {
+		font-size: var(--font-size-18);
+		font-weight: var(--font-weight-semibold);
+		letter-spacing: 0.02em;
+	}
+
+	.package-grid {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.package-grid :global(.card) {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--space-3);
+	}
+
+	/* Card's own top accent line (Card.astro's ::before) is hover/
+	   focus-only by default. A grid of identical cards sitting flat
+	   reads as "generic SaaS card" at rest — making it faintly present
+	   always, then intensifying on hover/focus (Card's own rule still
+	   wins at higher specificity), signals "this is a designed
+	   catalog," not a stamped template, before anyone even touches it. */
+	.package-card::before {
+		opacity: 0.35;
+	}
+
+	.package-card__icon {
+		display: inline-grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-6);
+		background: var(--color-bg);
+	}
+
+	.package-card__icon :global(.icon) {
+		width: 1.25rem;
+		height: 1.25rem;
+		color: var(--color-accent-strong);
+	}
+
+	.package-card__header {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+	}
+
+	.package-card__index {
+		color: var(--color-text-disabled);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-semibold);
+		letter-spacing: 0.04em;
+	}
+
+	.package-card__kind {
+		margin-left: auto;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-full);
+		padding: var(--space-1) var(--space-3);
+		color: var(--color-text-secondary);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-medium);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	.package-card__lists {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	p.package-card__cta {
+		margin: 0;
+	}
+
+	.package-card h3 {
+		font-size: var(--font-size-18);
+		line-height: var(--line-height-heading);
+	}
+
+	.package-solves {
+		color: var(--color-text-secondary);
+	}
+
+	.package-list {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.package-list__label {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-medium);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-text-muted);
+	}
+
+	.package-list ul {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.package-list li {
+		position: relative;
+		padding-left: var(--space-4);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+		line-height: var(--line-height-body);
+	}
+
+	.package-list li::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0.65em;
+		width: 0.375rem;
+		height: 0.375rem;
+		border-radius: var(--radius-full);
+		background: var(--color-accent-strong);
+	}
+
+	.package-list--excludes li::before {
+		background: var(--color-text-disabled);
+	}
+
+	.card-grid__more-link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		transition: color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.card-grid__more-arrow {
+		transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+	}
+
+	.card-grid__more-link:hover {
+		color: var(--color-text-primary);
+	}
+
+	.card-grid__more-link:hover .card-grid__more-arrow {
+		transform: translateX(3px);
+	}
+
+	.package-card__details {
+		margin-top: var(--space-1);
+		padding-top: var(--space-3);
+		border-top: 1px solid var(--color-border-subtle);
+	}
+
+	.package-card__details-summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		padding: var(--space-1) 0;
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		list-style: none;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		transition: color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.package-card__details-summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.package-card__details-summary::marker {
+		content: "";
+	}
+
+	.package-card__details-summary :global(.icon) {
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+		transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+	}
+
+	.package-card__details-summary:hover,
+	.package-card__details-summary:focus-visible {
+		color: var(--color-text-primary);
+	}
+
+	.package-card__details-summary:active {
+		color: var(--color-text-primary);
+	}
+
+	.card-grid__more-link:active .card-grid__more-arrow {
+		transform: translateX(3px);
+	}
+
+	.package-card__details[open] .package-card__details-summary :global(.icon) {
+		transform: rotate(180deg);
+	}
+
+	/* Reuses the sitewide reveal-up keyframe (global.css) instead of a
+	   new one — the detail content arrives with the same motion
+	   language as everything else on the site, just triggered by a
+	   click instead of scroll position. Short duration (--motion-
+	   duration-base, 180ms) so opening a package never feels like it's
+	   still loading. */
+	.package-card__details[open] .package-card__lists {
+		animation: reveal-up var(--motion-duration-base) var(--motion-ease-emphasized) both;
+	}
+
+	/* Featured group (the single "Empieza aquí" entry point): bigger
+	   type, an accent-tinted surface (the same radial-glow treatment
+	   already established for "Paquete fijo" on /servicios and the
+	   Confianza panel on /sobre, reused here rather than invented) —
+	   the catalog's single largest, most confident card, not just a
+	   wall of text because it has the most content of the seven. */
+	.package-card--featured {
+		border-color: var(--color-accent-border);
+		background:
+			radial-gradient(120% 140% at 100% 0%, var(--color-accent-soft), transparent 60%),
+			var(--color-surface);
+	}
+
+	.package-card--featured .package-card__icon {
+		width: 2.75rem;
+		height: 2.75rem;
+		border-color: var(--color-accent-border);
+	}
+
+	.package-card--featured h3 {
+		font-size: var(--font-size-24);
+	}
+
+	.package-card--featured .package-solves {
+		font-size: var(--font-size-16);
+		/* Desktop audit: at full card width (1100px+ once the featured
+		   card spans the whole grid on desktop) this sentence ran to
+		   ~130 characters on one line — well past comfortable reading
+		   length. Capped to match this codebase's existing long-form
+		   text convention (max-width: 40rem, same as the editorial
+		   blocks on /sobre). */
+		max-width: 40rem;
+	}
+
+	/* Compact group ("Cuidado continuo"): the two lighter-touch,
+	   supporting categories get deliberately less visual weight than
+	   the delivery/build packages above — smaller type, tighter
+	   padding — so the catalog reads as a designed hierarchy (start
+	   here → core build → ongoing care) instead of seven equal boxes. */
+	.package-card--compact {
+		padding: var(--space-5);
+	}
+
+	.package-card--compact h3 {
+		font-size: var(--font-size-16);
+	}
+
+	.package-card--compact .package-solves {
+		font-size: var(--font-size-14);
+	}
+
+	@media (min-width: 640px) {
+		.package-group--standard .package-grid,
+		.package-group--compact .package-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 768px) {
+		.page-header h1 {
+			font-size: var(--font-size-48);
+		}
+
+		/* Desktop keeps the "más abierta o editorial" reading this
+		   catalog already had — every package fully expanded, CTA at
+		   the natural end of the card, no disclosure affordance to
+		   interact with. Overriding the UA's own
+		   `details:not([open]) > *:not(summary) { display: none }`
+		   rule (part of the HTML disclosure-widget spec, not a browser
+		   quirk) is the standard, documented way to force a <details>
+		   open via CSS alone — `!important` is required here
+		   specifically to beat that UA-stylesheet rule, not used as a
+		   specificity shortcut. */
+		.package-card__details-summary {
+			display: none;
+		}
+
+		.package-card__details {
+			margin-top: 0;
+			padding-top: var(--space-1);
+			border-top: none;
+		}
+
+		.package-card__details > .package-card__lists {
+			display: grid !important;
+			padding-top: var(--space-3);
+			border-top: 1px solid var(--color-border-subtle);
+		}
+
+		.package-card__cta {
+			order: 10;
+			margin-top: auto;
+			padding-top: var(--space-3);
+		}
+
+		.package-card--featured .package-card__lists {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-6);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.catalog {
+			gap: var(--space-12);
+		}
+
+		.package-group--compact .package-grid {
+			max-width: 52rem;
+		}
+	}
+</style>

@@ -1,0 +1,10 @@
+<svg width="1280" height="320" viewBox="0 0 1280 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">YSWorks horizontal logo — sin tagline</title>
+  <desc id="desc">YSWorks mark with horizontal wordmark, no positioning line — for compact contexts where the tagline would feel crowded.</desc>
+  <rect width="1280" height="320" rx="48" fill="#0A0A0A"/>
+  <g transform="translate(80 64) scale(0.375)">
+    <path d="M70 170 L190 290 L110 370" stroke="#FAFAFA" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M190 290 L280 200 L350 270 L460 160" stroke="#6D5EF7" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2"/>
+  </g>
+  <text x="320" y="196" fill="#FAFAFA" font-family="Inter, Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="0.02em">YSWORKS</text>
+</svg>

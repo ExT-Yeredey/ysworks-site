@@ -1,0 +1,43 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">YSWorks preview card</title>
+  <desc id="desc">Social preview card for YSWorks.</desc>
+  <defs>
+    <filter id="arc-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="#0A0A0A" />
+  <g opacity="0.12">
+    <path d="M0 105H1200M0 210H1200M0 315H1200M0 420H1200M0 525H1200" stroke="#FAFAFA" />
+    <path d="M150 0V630M300 0V630M450 0V630M600 0V630M750 0V630M900 0V630M1050 0V630" stroke="#FAFAFA" />
+  </g>
+  <path
+    d="M760 640 Q 1060 630 1210 90"
+    stroke="#6D5EF7"
+    stroke-width="10"
+    stroke-linecap="round"
+    fill="none"
+    opacity="0.55"
+    filter="url(#arc-glow)" />
+  <path
+    d="M760 640 Q 1060 630 1210 90"
+    stroke="#8b7bff"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    fill="none"
+    opacity="0.9" />
+  <g transform="translate(96 100) scale(0.24)">
+    <path d="M70 170 L190 290 L110 370" stroke="#FAFAFA" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter" />
+    <path
+      d="M190 290 L280 200 L350 270 L460 160"
+      stroke="#6D5EF7"
+      stroke-width="58"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+      stroke-miterlimit="2" />
+  </g>
+  <text x="285" y="190" fill="#FAFAFA" font-family="Inter, Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="0.02em">YSWORKS</text>
+  <text x="96" y="360" fill="#FAFAFA" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">Automatización práctica con IA</text>
+  <text x="96" y="432" fill="#FAFAFA" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="800">y sistemas web.</text>
+  <text x="100" y="520" fill="#B3B3C2" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500">Trabajo claro, alcance definido y decisiones documentadas.</text>
+</svg>

@@ -1,0 +1,75 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+	heading: string;
+	body: string;
+	ctaLabel: string;
+	ctaHref?: string;
+	class?: string;
+}
+
+const {
+	heading,
+	body,
+	ctaLabel,
+	ctaHref = "/contacto",
+	class: className,
+} = Astro.props;
+const classes = ["closing-cta", "depth-card", "corner-frame", "reveal-on-scroll", className]
+	.filter(Boolean)
+	.join(" ");
+---
+
+<div class={classes}>
+	<div class="closing-cta__glow" aria-hidden="true"></div>
+	<img
+		class="closing-cta__mark"
+		src="/brand/final/ysworks-monogram-approved-color.png"
+		width="495"
+		height="262"
+		alt=""
+	/>
+	<h2>{heading}</h2>
+	<p>{body}</p>
+	<Button href={ctaHref} variant="primary">{ctaLabel}</Button>
+</div>
+
+<style>
+	.closing-cta {
+		position: relative;
+		display: grid;
+		justify-items: center;
+		gap: var(--space-4);
+		max-width: 34rem;
+		margin-inline: auto;
+		text-align: center;
+		padding: var(--space-10) var(--space-6);
+	}
+
+	.closing-cta__glow {
+		position: absolute;
+		inset: -4rem;
+		z-index: -1;
+		background: radial-gradient(closest-side, var(--color-accent-glow), transparent 70%);
+		opacity: 0.5;
+		filter: blur(8px);
+	}
+
+	.closing-cta__mark {
+		width: auto;
+		height: 2.5rem;
+		opacity: 0.85;
+	}
+
+	.closing-cta h2 {
+		font-size: var(--font-size-24);
+		line-height: var(--line-height-heading);
+	}
+
+	@media (min-width: 768px) {
+		.closing-cta h2 {
+			font-size: var(--font-size-32);
+		}
+	}
+</style>

@@ -1,0 +1,10 @@
+<svg width="1280" height="320" viewBox="0 0 1280 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">YSWorks horizontal logo — negro sobre claro</title>
+  <desc id="desc">YSWorks mark with horizontal wordmark, dark/black tone, transparent background — for light-background surfaces (e.g. a printed document header, or a future light theme). Matches the "encabezado de documento" application shown in the official reference boards.</desc>
+  <g transform="translate(80 64) scale(0.375)">
+    <path d="M70 170 L190 290 L110 370" stroke="#0A0A0A" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M190 290 L280 200 L350 270 L460 160" stroke="#0A0A0A" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2"/>
+  </g>
+  <text x="320" y="184" fill="#0A0A0A" font-family="Inter, Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="0.02em">YSWORKS</text>
+  <text x="324" y="234" fill="#5b5b66" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="500" letter-spacing="0.04em">INGENIERÍA · AUTOMATIZACIÓN · SISTEMAS IA</text>
+</svg>

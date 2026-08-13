@@ -1,0 +1,7 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">YSWorks mark</title>
+  <desc id="desc">YW monogram on a dark rounded-square tile — icon-slot variant (favicon/apple-touch-icon rasterization source only). Same geometry as ysworks-monogram-color.svg.</desc>
+  <rect width="512" height="512" rx="112" fill="#0A0A0A"/>
+  <path d="M70 170 L190 290 L110 370" stroke="#FAFAFA" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M190 290 L280 200 L350 270 L460 160" stroke="#6D5EF7" stroke-width="58" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2"/>
+</svg>

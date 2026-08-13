@@ -1,0 +1,1294 @@
+---
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import Section from "../components/layout/Section.astro";
+import Container from "../components/layout/Container.astro";
+import Button from "../components/ui/Button.astro";
+import Badge from "../components/ui/Badge.astro";
+import Icon from "../components/ui/Icon.astro";
+import ClosingCta from "../components/ui/ClosingCta.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const routes = [
+	{
+		href: "/servicios",
+		icon: "workflow" as const,
+		index: "01",
+		title: "Servicios",
+		body: "Automatización con IA y sistemas web a medida.",
+	},
+	{
+		href: "/paquetes",
+		icon: "storefront" as const,
+		index: "02",
+		title: "Paquetes",
+		body: "Categorías de alcance fijo, sin precio público todavía.",
+	},
+	{
+		href: "/area-clientes",
+		icon: "window" as const,
+		index: null,
+		badge: "Próximamente",
+		title: "Área clientes",
+		body: "Espacio futuro para clientes activos, en preparación.",
+	},
+	{
+		href: "/sobre",
+		icon: "check" as const,
+		index: "04",
+		title: "Sobre YSWorks",
+		body: "Filosofía, criterio y confianza.",
+	},
+];
+---
+
+<BaseLayout
+	title="YSWorks"
+	description="YSWorks: automatización práctica con IA, sistemas web y claridad operativa para pequeños negocios y proyectos."
+>
+	<Navbar slot="header" />
+
+	<Section spacing="lg" class="section--framed hero-section">
+		<div class="hero-backdrop" aria-hidden="true">
+			<div class="hero-backdrop__grid"></div>
+			<img
+				class="hero-backdrop__watermark"
+				src="/brand/final/ysworks-monogram-approved-color.png"
+				width="495"
+				height="262"
+				alt=""
+			/>
+			<div class="hero-backdrop__glow"></div>
+			<svg
+				class="hero-backdrop__arc"
+				viewBox="0 0 1600 800"
+				preserveAspectRatio="none"
+				focusable="false"
+			>
+				<path
+					class="hero-backdrop__arc-glow"
+					d="M260 880 Q900 640 1360 380"
+					fill="none"></path>
+				<path
+					class="hero-backdrop__arc-core"
+					d="M260 880 Q900 640 1360 380"
+					fill="none"></path>
+			</svg>
+		</div>
+		<Container size="xl">
+			<div class="hero">
+				<div class="hero__content">
+					<Badge tone="accent" class="reveal" style="--reveal-delay: 0ms">
+						Ingeniería con intención
+					</Badge>
+					<h1 class="hero__headline reveal" style="--reveal-delay: 90ms">
+						<span class="hero__headline-row hero__headline-row--lead"
+							>Sistemas digitales claros.</span
+						>
+						<span class="hero__headline-row hero__headline-row--lead"
+							>Automatización con <span class="text-accent">IA</span>.</span
+						>
+						<span class="hero__headline-row hero__headline-row--supporting"
+							>Construidos con <span class="text-accent">intención</span
+							><span class="hero__headline-trail">, no con ruido</span>.</span
+						>
+					</h1>
+					<p class="hero__copy reveal" style="--reveal-delay: 170ms">
+						YSWorks crea sistemas web y automatización con IA
+						para proyectos que necesitan operar con más
+						claridad — construidos en pasos pequeños y
+						revisables, con el alcance definido desde el
+						principio.
+					</p>
+					<div class="hero__actions reveal" style="--reveal-delay: 230ms">
+						<Button href="/servicios" variant="primary">Ver servicios</Button>
+						<Button href="/contacto" variant="secondary">Contacto</Button>
+					</div>
+				</div>
+
+				<div class="hero__scene-wrap">
+				<div class="hero__scene" id="hero-scene">
+					{/* A tighter, brighter local glow directly behind
+					     the system (distinct in scale/purpose from
+					     .hero-backdrop__glow, the wide ambient hero
+					     atmosphere behind everything) — the system's
+					     own light, not the room's. */}
+					<div class="hero__scene-stage" aria-hidden="true"></div>
+					{/* A dedicated, separate SVG (not sharing the
+					     connectors SVG) so it can carry its own CSS
+					     rotation as one rigid shape without also
+					     spinning the connector paths, which need to
+					     stay fixed pointing at the static node
+					     positions. Radius 49 in the shared 100x100
+					     coordinate space happens to pass close to all
+					     four corner nodes already (their connector
+					     lines terminate roughly 50 units from the
+					     center) — the ring doesn't reposition anything,
+					     it just gives the existing node placement a
+					     visible orbit to explain it, so the four
+					     modules read as satellites of the core instead
+					     of four independently floating cards. */}
+					<svg
+						class="hero__scene-orbit-ring"
+						viewBox="0 0 100 100"
+						preserveAspectRatio="none"
+						focusable="false"
+						aria-hidden="true"
+					>
+						<circle class="hero__scene-orbit" cx="50" cy="52" r="49"
+						></circle>
+					</svg>
+					<svg
+						class="hero__scene-connectors"
+						viewBox="0 0 100 100"
+						preserveAspectRatio="none"
+						focusable="false"
+						aria-hidden="true"
+					>
+						<path
+							class="hero__scene-connector"
+							d="M50 52 Q30 30 15 15"
+							style="--flow-delay: 0s"></path>
+						<path
+							class="hero__scene-connector"
+							d="M50 52 Q70 30 85 15"
+							style="--flow-delay: 0.7s"></path>
+						<path
+							class="hero__scene-connector"
+							d="M50 52 Q30 74 15 88"
+							style="--flow-delay: 1.4s"></path>
+						<path
+							class="hero__scene-connector"
+							d="M50 52 Q70 74 85 88"
+							style="--flow-delay: 2.1s"></path>
+					</svg>
+
+					<div
+						class="hero__scene-core parallax-layer"
+						style="--parallax-strength: 10px"
+					>
+						<div
+							class="brand-core float-idle"
+							style="--float-duration: 10s; --reveal-delay: 160ms"
+						>
+							<span class="brand-core__glow" aria-hidden="true"></span>
+							<span
+								class="brand-core__ring brand-core__ring--outer parallax-layer"
+								style="--parallax-strength: 3px"
+								aria-hidden="true"
+							></span>
+							<span
+								class="brand-core__ring brand-core__ring--dashed"
+								aria-hidden="true"
+							></span>
+							<span
+								class="brand-core__ring brand-core__ring--inner parallax-layer"
+								style="--parallax-strength: 6px"
+								aria-hidden="true"
+							></span>
+							<span
+								class="brand-core__tick"
+								style="--tick-angle: 45deg"
+								aria-hidden="true"></span>
+							<span
+								class="brand-core__tick"
+								style="--tick-angle: 135deg"
+								aria-hidden="true"></span>
+							<span
+								class="brand-core__tick"
+								style="--tick-angle: 225deg"
+								aria-hidden="true"></span>
+							<span
+								class="brand-core__tick"
+								style="--tick-angle: 315deg"
+								aria-hidden="true"></span>
+							<img
+								class="brand-core__mark parallax-layer"
+								style="--parallax-strength: 10px"
+								src="/brand/final/ysworks-monogram-approved-color.png"
+								width="495"
+								height="262"
+								alt="YSWorks"
+							/>
+						</div>
+					</div>
+
+					<div
+						class="hero__scene-node hero__scene-node--a parallax-layer"
+						style="--parallax-strength: 16px"
+					>
+						<div
+							class="hero__scene-node-inner depth-card float-idle"
+							style="--float-delay: 0s; --float-duration: 7.5s; --card-rotate: -3deg; --reveal-delay: 220ms"
+						>
+							<span class="hero__stage-icon">
+								<Icon name="workflow" />
+							</span>
+							<p>Automatización con IA</p>
+						</div>
+					</div>
+					<div
+						class="hero__scene-node hero__scene-node--b parallax-layer"
+						style="--parallax-strength: 20px"
+					>
+						<div
+							class="hero__scene-node-inner depth-card float-idle"
+							style="--float-delay: 1.2s; --float-duration: 8.2s; --card-rotate: 2deg; --reveal-delay: 280ms"
+						>
+							<span class="hero__stage-icon">
+								<Icon name="window" />
+							</span>
+							<p>Sistemas web</p>
+						</div>
+					</div>
+					<div
+						class="hero__scene-node hero__scene-node--c parallax-layer"
+						style="--parallax-strength: 12px"
+					>
+						<div
+							class="hero__scene-node-inner depth-card float-idle"
+							style="--float-delay: 2.1s; --float-duration: 6.9s; --card-rotate: -2deg; --reveal-delay: 340ms"
+						>
+							<span class="hero__stage-icon">
+								<Icon name="integration" />
+							</span>
+							<p>Integraciones</p>
+						</div>
+					</div>
+					<div
+						class="hero__scene-node hero__scene-node--d parallax-layer"
+						style="--parallax-strength: 18px"
+					>
+						<div
+							class="hero__scene-node-inner depth-card float-idle"
+							style="--float-delay: 3s; --float-duration: 8.8s; --card-rotate: 3deg; --reveal-delay: 400ms"
+						>
+							<span class="hero__stage-icon">
+								<Icon name="check" />
+							</span>
+							<p>Proceso documentado</p>
+						</div>
+					</div>
+				</div>
+				{/* Caption sits as a normal-flow sibling of .hero__scene
+				     instead of an absolutely positioned child inside it —
+				     this makes overlap with the corner nodes structurally
+				     impossible regardless of viewport height, rather than
+				     tuning exact offsets that can't be verified visually
+				     in this environment. */}
+				<p class="hero__scene-caption">
+					<span class="hero__scene-caption-tick" aria-hidden="true"></span>
+					<span class="hero__scene-caption-label">Sistema YSWorks</span>
+					<span class="hero__scene-caption-sub"
+						>Automatización · Web · Integraciones</span
+					>
+				</p>
+				</div>
+			</div>
+			<a class="hero__scroll-cue reveal" style="--reveal-delay: 400ms" href="#explora" aria-label="Ver qué puedes hacer aquí">
+				<Icon name="chevron-down" />
+			</a>
+		</Container>
+	</Section>
+
+	<div class="section-spine">
+		<div class="section-spine__line" aria-hidden="true">
+			<span class="section-spine__signal" aria-hidden="true"></span>
+		</div>
+
+		{/* The route hub — Home's second act. Four compact tiles, one
+		     sentence each, route to the four pages that actually carry
+		     the detail — Home previews, it doesn't duplicate. */}
+		<Section
+			spacing="md"
+			id="explora"
+			class="section--continuity hub-section"
+		>
+			<div class="section-backdrop section-backdrop--top" aria-hidden="true"></div>
+			<div class="spine-connector spine-connector--origin" aria-hidden="true">
+				<span class="spine-connector__line"></span>
+				<span class="spine-connector__node"></span>
+			</div>
+			<svg
+				class="arc-bridge arc-bridge--origin"
+				viewBox="0 0 1000 200"
+				preserveAspectRatio="none"
+				focusable="false"
+				aria-hidden="true"
+			>
+				<path class="arc-bridge__glow" d="M 820 15 Q 500 110 260 185"></path>
+				<path class="arc-bridge__core" d="M 820 15 Q 500 110 260 185"></path>
+			</svg>
+			<div
+				class="orbital-glow"
+				style="top: -5rem; right: 2%; --orbital-size: 24rem; --orbital-opacity: 0.26"
+				aria-hidden="true"
+			></div>
+			<Container size="xl">
+				<p class="section-eyebrow">Explora YSWorks</p>
+				<h2 class="hub-heading">¿Qué puedes hacer aquí?</h2>
+				<div class="route-hub">
+					{
+						routes.map((route, i) => (
+							<a
+								href={route.href}
+								class="route-hub__tile depth-card corner-frame reveal-on-scroll"
+								style={`--reveal-delay: ${i * 80}ms`}
+							>
+								<span class="route-hub__tile-glow" aria-hidden="true" />
+								<div class="route-hub__tile-content">
+									<div class="route-hub__tile-marker">
+										<span class="route-hub__tile-icon">
+											<Icon name={route.icon} />
+										</span>
+										{route.index && (
+											<span class="route-hub__tile-index">{route.index}</span>
+										)}
+									</div>
+									{route.badge && (
+										<Badge tone="accent" class="route-hub__tile-badge">
+											{route.badge}
+										</Badge>
+									)}
+									<h3>{route.title}</h3>
+									<p>{route.body}</p>
+									<span class="route-hub__tile-arrow" aria-hidden="true">
+										&rarr;
+									</span>
+								</div>
+							</a>
+						))
+					}
+				</div>
+			</Container>
+		</Section>
+
+		{/* Compact proof/craft section — the "la prueba es este sitio"
+		     idea only, not the full Confianza principle grid that lives
+		     on /sobre. Deliberately quiet (no arc-bridge, one centered
+		     glow only). */}
+		<Section spacing="lg" class="section--band section--continuity">
+			<div class="section-backdrop section-backdrop--fade-both" aria-hidden="true"></div>
+			<div
+				class="orbital-glow"
+				style="top: 50%; left: 50%; transform: translate(-50%, -50%); --orbital-size: 36rem; --orbital-opacity: 0.14"
+				aria-hidden="true"
+			></div>
+			<Container size="md">
+				<div class="proof-teaser reveal-on-scroll">
+					<p class="section-eyebrow">Prueba</p>
+					<h2>La prueba es este sitio</h2>
+					<p>
+						Sin clientes ni proyectos que mostrar todavía, la
+						muestra más honesta es el propio sitio: código sin
+						dependencias innecesarias, rápido, accesible, y
+						con el mismo criterio que se aplica a cada
+						proyecto.
+					</p>
+					<p class="card-grid__more">
+						<a class="card-grid__more-link" href="/sobre#confianza">
+							<span>Ver los principios completos</span>
+							<span class="card-grid__more-arrow" aria-hidden="true">&rarr;</span>
+						</a>
+					</p>
+				</div>
+			</Container>
+		</Section>
+
+		<Section spacing="lg" class="section--continuity">
+			{/* The spine's final stop: a bridge identical to the ones above
+			     it, but its node sits right where .closing-cta__glow begins,
+			     so the thread reads as arriving somewhere on purpose instead
+			     of just fading out at an arbitrary point. */}
+			<div class="spine-connector spine-connector--terminus" aria-hidden="true">
+				<span class="spine-connector__line"></span>
+				<span class="spine-connector__node"></span>
+			</div>
+			<svg
+				class="arc-bridge"
+				viewBox="0 0 1000 200"
+				preserveAspectRatio="none"
+				focusable="false"
+				aria-hidden="true"
+			>
+				<path class="arc-bridge__glow" d="M 220 15 Q 500 130 500 190"></path>
+				<path class="arc-bridge__core" d="M 220 15 Q 500 130 500 190"></path>
+			</svg>
+			<Container size="md">
+				<ClosingCta
+					heading="¿Construimos algo juntos?"
+					body="Cuenta el problema que quieres resolver — la primera respuesta llega directa, sin intermediarios."
+					ctaLabel="Hablar del proyecto"
+				/>
+			</Container>
+		</Section>
+	</div>
+
+	<Footer slot="footer" />
+</BaseLayout>
+
+<script is:inline src="/scripts/hero-parallax.js"></script>
+
+<style>
+	/* Trims only the hero's own bottom padding (top padding, which
+	   balances the fixed header, is untouched) so the scroll-cue and
+	   the hub section below feel like one continuous descent instead
+	   of two stacked blocks separated by a wide gap. The hub section's
+	   own top padding is trimmed the same way below (.hub-section), so
+	   the total gap shrinks from both sides while each section's OTHER
+	   edge (hero top, hub bottom) is untouched. */
+	.hero-section {
+		padding-top: clamp(2.5rem, 1rem + 4vw, 6rem);
+		padding-bottom: var(--space-8);
+	}
+
+	@media (min-width: 768px) {
+		.hero-section {
+			padding-bottom: var(--space-10);
+		}
+	}
+
+	.hub-section {
+		padding-top: var(--space-8);
+	}
+
+	@media (min-width: 768px) {
+		.hub-section {
+			padding-top: var(--space-10);
+		}
+	}
+
+	.hero-backdrop {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.hero-backdrop__grid {
+		position: absolute;
+		inset: 0;
+		background-image:
+			repeating-linear-gradient(
+				90deg,
+				var(--color-border-subtle) 0 1px,
+				transparent 1px 6rem
+			),
+			repeating-linear-gradient(
+				0deg,
+				var(--color-border-subtle) 0 1px,
+				transparent 1px 6rem
+			);
+		-webkit-mask-image: radial-gradient(
+			ellipse 70% 60% at 30% 0%,
+			black,
+			transparent 75%
+		);
+		mask-image: radial-gradient(ellipse 70% 60% at 30% 0%, black, transparent 75%);
+		opacity: 0.7;
+	}
+
+	.hero-backdrop__watermark {
+		position: absolute;
+		top: 6%;
+		right: 4%;
+		width: 34rem;
+		height: 34rem;
+		transform: translate(6%, -2%);
+		object-fit: contain;
+		opacity: 0.05;
+		pointer-events: none;
+		-webkit-mask-image: radial-gradient(closest-side, black, transparent 72%);
+		mask-image: radial-gradient(closest-side, black, transparent 72%);
+	}
+
+	/* Anchored behind where .hero__scene-core actually sits (vertically
+	   centered, right-hand column) rather than pinned to the page
+	   corner — so the ambient glow, the arc, and the system panel read
+	   as one focal point instead of three unrelated decorations. */
+	.hero-backdrop__glow {
+		position: absolute;
+		top: 6%;
+		right: 4%;
+		width: 30rem;
+		height: 30rem;
+		border-radius: var(--radius-full);
+		background: radial-gradient(closest-side, var(--color-accent-glow), transparent);
+		filter: blur(4px);
+		opacity: 0.85;
+		animation: drift 18s ease-in-out infinite;
+	}
+
+	@keyframes drift {
+		0%,
+		100% {
+			transform: translate(0, 0) scale(1);
+		}
+
+		50% {
+			transform: translate(-2rem, 1.5rem) scale(1.06);
+		}
+	}
+
+	.hero-backdrop__arc {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.hero-backdrop__arc-glow {
+		stroke: var(--color-accent);
+		stroke-width: 8;
+		stroke-linecap: round;
+		opacity: 0.32;
+		filter: blur(16px);
+	}
+
+	.hero-backdrop__arc-core {
+		stroke: var(--color-accent-strong);
+		stroke-width: 2;
+		stroke-linecap: round;
+		opacity: 0.8;
+		animation: arc-pulse 4200ms ease-in-out infinite;
+	}
+
+	@keyframes arc-pulse {
+		0%,
+		100% {
+			opacity: 0.8;
+		}
+
+		50% {
+			opacity: 0.45;
+		}
+	}
+
+	.hero {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		gap: var(--space-12);
+		align-items: center;
+	}
+
+	.hero__content {
+		display: grid;
+		gap: var(--space-6);
+		max-width: 34rem;
+	}
+
+	/* Headline reflowed into three deliberate lines instead of one
+	   flowing sentence, so it reads with rhythm rather than as a single
+	   dense block — the two "lead" rows carry the statement, the
+	   smaller "supporting" row (lighter weight/color) closes it, the
+	   same big-statement/small-followup hierarchy used across premium
+	   product sites. */
+	.hero__headline {
+		display: grid;
+		gap: 0.1em;
+	}
+
+	.hero__headline-row {
+		display: block;
+		text-wrap: balance;
+	}
+
+	/* Fluid instead of a flat 2rem (32px) on every viewport below
+	   768px — on a real narrow iPhone, "Automatización con IA." at a
+	   flat 32px semibold was wide enough to force an awkward
+	   mid-phrase wrap. `clamp()` scales the lead rows down to ~26px at
+	   the narrowest phones (~320-360px) and is back to the original
+	   32px by ~480px — small phones only; the 768px/1024px tiers below
+	   keep their existing values untouched. */
+	.hero__headline-row--lead {
+		font-size: clamp(1.625rem, 0.875rem + 3.75vw, 2rem);
+		line-height: var(--line-height-tight);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.hero__headline-row--supporting {
+		margin-top: 0.15em;
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-18);
+		font-weight: var(--font-weight-regular);
+		line-height: var(--line-height-heading);
+	}
+
+	/* Hidden below 640px so the mobile headline reads as a shorter
+	   three-line version ("Sistemas digitales claros. / Automatización
+	   con IA. / Construidos con intención.") instead of the fuller
+	   desktop line ("..., no con ruido."). Same underlying sentence,
+	   same meaning, no content removed — just not shown twice at a
+	   width where the longer trailing clause was contributing to the
+	   cramped wrap. */
+	.hero__headline-trail {
+		display: none;
+	}
+
+	@media (min-width: 640px) {
+		.hero__headline-trail {
+			display: inline;
+		}
+	}
+
+	.hero__copy {
+		max-width: 40rem;
+		font-size: var(--font-size-18);
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+	}
+
+	.hero__scroll-cue {
+		position: relative;
+		z-index: 1;
+		display: none;
+		justify-content: center;
+		color: var(--color-text-muted);
+		transition: color var(--motion-duration-base) var(--motion-ease-standard);
+		animation: bob 2400ms ease-in-out infinite;
+	}
+
+	.hero__scroll-cue:hover {
+		color: var(--color-text-primary);
+	}
+
+	@keyframes bob {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+
+		50% {
+			transform: translateY(6px);
+		}
+	}
+
+	/* Hero "system scene" — a central abstract system panel with four
+	   labeled modules connected to it. Each node is two nested
+	   elements: the outer .hero__scene-node carries the pointer-
+	   parallax transform (translate3d, from global.css), the inner
+	   .hero__scene-node-inner carries the idle float + static rotation
+	   — kept on separate elements because a single element can't
+	   combine an animation's transform with a second, independently
+	   updated transform without one silently overriding the other. No
+	   numbers/metrics anywhere in the panel — the abstract flow dots
+	   and bars are texture, not data. */
+	.hero__scene {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		gap: var(--space-5);
+	}
+
+	.hero__scene-connectors,
+	.hero__scene-orbit-ring,
+	.hero__scene-stage {
+		display: none;
+	}
+
+	/* Below the 1024px breakpoint .hero__scene-core isn't width-capped
+	   by the absolute-positioning rule further down, so without this it
+	   would stretch to the full hero column width on a wide phone/
+	   tablet — capped here so the ring stays a deliberate emblem size
+	   instead of ballooning to dominate the whole mobile hero. */
+	.hero__scene-core {
+		max-width: 14rem;
+		margin-inline: auto;
+	}
+
+	/* The approved monogram sitting inside concentric rings (one
+	   static, one slowly rotating dashed ring, one inner plate), with
+	   the four module nodes' connector lines terminating at its
+	   center. No fake interface, no numbers — just the brand emblem
+	   elevated into a hub. The caption lives as real text below the
+	   emblem, not crammed into a fixed-width panel bar. */
+	.brand-core {
+		position: relative;
+		display: grid;
+		place-items: center;
+		aspect-ratio: 1;
+		width: 100%;
+	}
+
+	.brand-core.float-idle {
+		animation:
+			float-idle var(--float-duration, 9s) ease-in-out infinite,
+			reveal-up var(--motion-duration-slow) var(--motion-ease-emphasized) both;
+		animation-delay: 0s, var(--reveal-delay, 0ms);
+	}
+
+	.brand-core__glow {
+		position: absolute;
+		inset: -18%;
+		z-index: -1;
+		border-radius: var(--radius-full);
+		background: radial-gradient(closest-side, var(--color-accent-glow), transparent);
+		filter: blur(14px);
+		opacity: 0.55;
+		animation: scene-pulse 4200ms ease-in-out infinite;
+	}
+
+	.brand-core__ring {
+		position: absolute;
+		border-radius: var(--radius-full);
+		pointer-events: none;
+	}
+
+	/* Layered parallax depth: the whole brand-core already moves as one
+	   rigid unit (10px strength, on .hero__scene-core). Giving the
+	   outer ring (3px), inner ring (6px), and mark (10px) their OWN
+	   .parallax-layer + --parallax-strength nests independent, smaller
+	   pointer-follow shifts on top of that. The dashed ring is
+	   deliberately excluded — it already animates its own `transform:
+	   rotate()`, and a single element can't combine that with an
+	   independently updated translate3d() without one silently
+	   overriding the other. */
+	.brand-core__ring--outer {
+		inset: 0;
+		border: 1px solid var(--color-border-strong);
+		opacity: 0.5;
+	}
+
+	.brand-core__ring--dashed {
+		inset: 12%;
+		border: 1px dashed var(--color-accent-border);
+		opacity: 0.65;
+		animation: brand-core-spin 70s linear infinite;
+	}
+
+	@keyframes brand-core-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	.brand-core__ring--inner {
+		inset: 26%;
+		border: 1px solid var(--color-border-subtle);
+		background: var(--color-surface-elevated);
+		box-shadow:
+			0 1px 2px rgb(0 0 0 / 0.4),
+			0 24px 48px -12px rgb(0 0 0 / 0.55),
+			0 0 0 1px rgb(255 255 255 / 0.02) inset;
+	}
+
+	.brand-core__mark {
+		position: relative;
+		z-index: 1;
+		width: 46%;
+		height: auto;
+	}
+
+	/* Four tick marks on the ring, one per module the connector lines
+	   lead to. Each .brand-core__tick is a full-size layer rotated to
+	   the target angle; its ::before is a short bar anchored at that
+	   layer's own top-center, which after rotation reads as a mark
+	   pointing radially outward — percentage-based throughout, so it
+	   scales correctly at every ring size without a fixed-radius
+	   calculation. */
+	.brand-core__tick {
+		position: absolute;
+		inset: 0;
+		transform: rotate(var(--tick-angle, 0deg));
+		pointer-events: none;
+	}
+
+	.brand-core__tick::before {
+		content: "";
+		position: absolute;
+		top: -3%;
+		left: 50%;
+		width: 2px;
+		height: 7%;
+		transform: translateX(-50%);
+		border-radius: var(--radius-full);
+		background: var(--color-accent-strong);
+		opacity: 0.75;
+	}
+
+	/* The scene (ring/nodes/connectors, absolutely positioned on
+	   desktop) and its caption (normal flow) live in this shared flex
+	   column instead of the caption being a child of the absolutely-
+	   positioned core — a normal-flow sibling of .hero__scene rather
+	   than an absolutely positioned child inside it, so it can never
+	   overlap the corner-anchored module nodes regardless of viewport
+	   height. */
+	.hero__scene-wrap {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+	}
+
+	.hero__scene-caption {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-1);
+		text-align: center;
+	}
+
+	.hero__scene-caption-tick {
+		display: none;
+	}
+
+	.hero__scene-caption-label {
+		display: block;
+		color: var(--color-text-muted);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-medium);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.hero__scene-caption-sub {
+		display: block;
+		color: var(--color-text-disabled);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		letter-spacing: 0.02em;
+	}
+
+	.hero__scene-node-inner {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-4) var(--space-5);
+		animation:
+			float-idle var(--float-duration, 7s) ease-in-out infinite,
+			reveal-up var(--motion-duration-slow) var(--motion-ease-emphasized) both;
+		animation-delay: var(--float-delay, 0s), var(--reveal-delay, 0ms);
+	}
+
+	.hero__stage-icon {
+		display: inline-grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: var(--radius-8);
+		background: var(--color-accent-soft);
+		flex-shrink: 0;
+	}
+
+	.hero__stage-icon :global(.icon) {
+		width: 1.25rem;
+		height: 1.25rem;
+		color: var(--color-accent-strong);
+	}
+
+	.hero__scene-node-inner p {
+		margin: 0;
+		color: var(--color-text-primary);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+	}
+
+	/* Below the 1024px breakpoint (where the desktop absolute-positioned
+	   orbit takes over), the four module cards sit in a 2x2 grid below
+	   the ring instead of stacking in one column — same four labels,
+	   same content, roughly half the vertical footprint. Combined with
+	   mobile browser chrome (address bar, bottom toolbar), a single
+	   tall stacked column risked the core "sitting too low." The three
+	   desktop-only decorative layers stay hidden below 1024px. */
+	@media (max-width: 1023.98px) {
+		.hero__scene {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-3);
+		}
+
+		.hero__scene-core {
+			grid-column: 1 / -1;
+		}
+
+		.hero__scene-node-inner {
+			padding: var(--space-3);
+		}
+	}
+
+	@media (max-width: 767.98px) {
+		.brand-core.float-idle {
+			animation-delay: 0s, calc(var(--reveal-delay, 0ms) * 0.5);
+		}
+
+		.hero__scene-node-inner {
+			animation-delay: var(--float-delay, 0s), calc(var(--reveal-delay, 0ms) * 0.5);
+		}
+
+		.hero-backdrop__arc {
+			filter: opacity(45%);
+		}
+
+		.arc-bridge--origin {
+			filter: opacity(45%);
+		}
+	}
+
+	.hub-heading {
+		margin-top: var(--space-2);
+		font-size: var(--font-size-24);
+		line-height: var(--line-height-heading);
+		max-width: 30rem;
+	}
+
+	.route-hub {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4);
+		margin-top: var(--space-6);
+	}
+
+	.route-hub__tile {
+		position: relative;
+		display: block;
+		padding: var(--space-5);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* Same stacking pitfall as every other absolutely-positioned glow
+	   sitewide: an absolute z-index:0 sibling paints AFTER (on top of)
+	   static in-flow content by default, so the actual tile content
+	   needs its own explicit position:relative/z-index to stay above
+	   the glow instead of under it. */
+	.route-hub__tile-glow {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 7rem;
+		height: 7rem;
+		transform: translate(20%, -25%);
+		border-radius: var(--radius-full);
+		background: radial-gradient(closest-side, var(--color-accent-glow), transparent);
+		opacity: 0.16;
+		filter: blur(9px);
+		pointer-events: none;
+		z-index: 0;
+	}
+
+	.route-hub__tile-content {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.route-hub__tile-marker {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.route-hub__tile-icon {
+		display: inline-grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-6);
+		background: var(--color-bg);
+	}
+
+	.route-hub__tile-icon :global(.icon) {
+		width: 1.25rem;
+		height: 1.25rem;
+		color: var(--color-accent-strong);
+	}
+
+	.route-hub__tile-index {
+		color: var(--color-text-disabled);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-semibold);
+		letter-spacing: 0.04em;
+	}
+
+	/* The one tile without a numeric index (Área clientes) gets a
+	   status badge instead — a real, functional difference (this
+	   destination isn't live yet) rather than a decorative variation,
+	   which is what actually makes four tiles read as distinct instead
+	   of one template stamped four times. */
+	.route-hub__tile-badge {
+		width: fit-content;
+	}
+
+	.route-hub__tile h3 {
+		font-size: var(--font-size-18);
+		line-height: var(--line-height-heading);
+	}
+
+	.route-hub__tile p {
+		margin: 0;
+		font-size: var(--font-size-14);
+	}
+
+	.route-hub__tile-arrow {
+		justify-self: end;
+		color: var(--color-text-muted);
+		transition:
+			transform var(--motion-duration-base) var(--motion-ease-standard),
+			color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.route-hub__tile:hover .route-hub__tile-arrow,
+	.route-hub__tile:focus-visible .route-hub__tile-arrow {
+		transform: translateX(3px);
+		color: var(--color-text-primary);
+	}
+
+	.card-grid__more {
+		margin-top: var(--space-6);
+	}
+
+	.card-grid__more-link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+		font-weight: var(--font-weight-medium);
+		transition: color var(--motion-duration-fast) var(--motion-ease-standard);
+	}
+
+	.card-grid__more-arrow {
+		transition: transform var(--motion-duration-base) var(--motion-ease-standard);
+	}
+
+	.card-grid__more-link:hover {
+		color: var(--color-text-primary);
+	}
+
+	.card-grid__more-link:hover .card-grid__more-arrow {
+		transform: translateX(3px);
+	}
+
+	/* Compact proof/craft section — heading + one paragraph + a link to
+	   /sobre#confianza, deliberately NOT the full four-principle grid
+	   that already lives there. Home previews the idea ("the site
+	   itself is the proof"), it doesn't restate the philosophy page. */
+	.proof-teaser {
+		position: relative;
+		display: grid;
+		gap: var(--space-4);
+		max-width: 36rem;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.proof-teaser h2 {
+		font-size: var(--font-size-24);
+		line-height: var(--line-height-heading);
+		text-wrap: balance;
+	}
+
+	.proof-teaser .card-grid__more {
+		margin-top: 0;
+		justify-self: center;
+	}
+
+	@media (min-width: 768px) {
+		.hero__headline-row--lead {
+			font-size: var(--font-size-48);
+		}
+
+		.hero__headline-row--supporting {
+			font-size: var(--font-size-24);
+		}
+
+		.hero__scroll-cue {
+			display: flex;
+		}
+
+		.hub-heading {
+			font-size: var(--font-size-32);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.hero {
+			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		}
+
+		.hero__headline-row--lead {
+			font-size: var(--font-size-64);
+		}
+
+		/* min-height tied to viewport HEIGHT (svh), not a fixed value —
+		   on a real laptop with a shorter viewport height, the scene
+		   shrinks with the available space instead of forcing the same
+		   fixed height regardless; on a tall external monitor it's
+		   capped so it never balloons past the size the composition was
+		   actually designed at. */
+		.hero__scene {
+			position: relative;
+			min-height: clamp(23rem, 42svh, 27rem);
+			gap: 0;
+		}
+
+		.hero__scene-connectors {
+			display: block;
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+		}
+
+		/* Soft glow (drop-shadow, not a second path) plus a slow
+		   marching-dash "flow" — reads as data/signal moving from the
+		   central system out to each module. Each path gets its own
+		   --flow-delay (set inline, staggered ~0.7s apart) so the four
+		   signals pulse out from the core in sequence rather than all
+		   four flowing in perfect lockstep. */
+		.hero__scene-connector {
+			fill: none;
+			stroke: var(--color-accent-border);
+			stroke-width: 0.5;
+			vector-effect: non-scaling-stroke;
+			stroke-dasharray: 3 2.4;
+			opacity: 0.7;
+			filter: drop-shadow(0 0 3px var(--color-accent-glow));
+			animation: scene-connector-flow 5s linear infinite;
+			animation-delay: var(--flow-delay, 0s);
+		}
+
+		@keyframes scene-connector-flow {
+			to {
+				stroke-dashoffset: -21.6;
+			}
+		}
+
+		/* A separate SVG from .hero__scene-connectors on purpose (see
+		   the markup comment) so this can carry its own slow CSS
+		   rotation — applied to the SVG's own rendered box as one rigid
+		   shape, not to a path's internal transform, which would
+		   otherwise warp visibly under this same element's
+		   `preserveAspectRatio="none"` stretch. Reuses `brand-core-spin`,
+		   the exact keyframe already defined above for the ring's own
+		   dashed rotation — same component, same scoped style,
+		   intentional reuse, not a new keyframe. */
+		.hero__scene-orbit-ring {
+			display: block;
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			z-index: 0;
+			transform-origin: 50% 52%;
+			animation: brand-core-spin 110s linear infinite;
+		}
+
+		.hero__scene-orbit {
+			fill: none;
+			stroke: var(--color-accent-border);
+			stroke-width: 0.4;
+			stroke-dasharray: 1.2 1.8;
+			vector-effect: non-scaling-stroke;
+			opacity: 0.45;
+		}
+
+		.hero__scene-stage {
+			display: block;
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			z-index: -1;
+			width: 34rem;
+			height: 34rem;
+			transform: translate(-50%, -50%);
+			border-radius: var(--radius-full);
+			background: radial-gradient(closest-side, var(--color-accent-glow), transparent 70%);
+			opacity: 0.22;
+			filter: blur(20px);
+			pointer-events: none;
+		}
+
+		/* Fluid width replaces a hard breakpoint jump with continuous
+		   scaling — smoother growth across real laptop/desktop/
+		   ultrawide widths instead of one visible size-change
+		   threshold. */
+		.hero__scene-core {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			width: clamp(15rem, 10rem + 8vw, 18.5rem);
+			z-index: 1;
+		}
+
+		/* A short tick line ties the caption visually back to the scene
+		   above it now that it's a normal-flow sibling instead of a
+		   child of the ring itself. */
+		.hero__scene-caption-tick {
+			display: block;
+			width: 1px;
+			height: 1.5rem;
+			margin-bottom: var(--space-1);
+			background: linear-gradient(180deg, var(--color-accent-border), transparent);
+		}
+
+		.hero__scene-caption {
+			max-width: 16rem;
+			margin-inline: auto;
+		}
+
+		.hero__scene-node {
+			position: absolute;
+			width: 12rem;
+			z-index: 2;
+		}
+
+		.hero__scene-node-inner {
+			width: 100%;
+		}
+
+		.hero__scene-node--a {
+			top: 0;
+			left: 0;
+		}
+
+		.hero__scene-node--b {
+			top: 0;
+			right: 0;
+		}
+
+		.hero__scene-node--c {
+			bottom: 0;
+			left: 1.5rem;
+		}
+
+		.hero__scene-node--d {
+			bottom: 0;
+			right: 1.5rem;
+		}
+
+		/* Route hub: one row of four instead of 2x2, using the desktop
+		   width the brief explicitly asked for. */
+		.route-hub {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: var(--space-5);
+		}
+	}
+
+	@media (min-width: 1728px) {
+		.hero-backdrop__glow {
+			width: 36rem;
+			height: 36rem;
+			opacity: 0.95;
+		}
+
+		.hero-backdrop__watermark {
+			width: 40rem;
+			height: 40rem;
+		}
+
+		.hero__scene-stage {
+			width: 40rem;
+			height: 40rem;
+			opacity: 0.26;
+		}
+	}
+</style>

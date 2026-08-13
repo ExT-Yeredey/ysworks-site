@@ -1,0 +1,367 @@
+---
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import Section from "../components/layout/Section.astro";
+import Container from "../components/layout/Container.astro";
+import Badge from "../components/ui/Badge.astro";
+import ClosingCta from "../components/ui/ClosingCta.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const principles = [
+	"Simplicidad antes que abstracción.",
+	"Claridad antes que decoración.",
+	"Mantenibilidad antes que novedad.",
+	"Mesura antes que ruido.",
+	"Resultados antes que espectáculo.",
+];
+
+const trustPrinciples = [
+	"Las decisiones importantes quedan registradas y se pueden rastrear.",
+	"El alcance de cada proyecto se acuerda con claridad desde el principio, y se cumple tal como se define.",
+	"Los sistemas y la implementación interna se mantienen privados; en público se muestra solo lo que ya funciona.",
+	"Lo que se comunica en público puede sostenerse con algo verificable.",
+];
+---
+
+<BaseLayout
+	title="Sobre YSWorks"
+	description="Sobre YSWorks: quién es, qué criterio sigue el trabajo, y cómo se comunica públicamente."
+>
+	<Navbar slot="header" />
+
+	<Section spacing="lg">
+		<Container size="lg">
+			<div class="page-header">
+				<span class="page-spine-echo" aria-hidden="true">
+					<span class="page-spine-echo__line"></span>
+					<span class="pulse-dot"></span>
+				</span>
+				<h1>Sobre YSWorks</h1>
+				<p>Quién es YSWorks y qué criterio sigue el trabajo.</p>
+			</div>
+		</Container>
+	</Section>
+
+	<div class="section-spine">
+	<div class="section-spine__line" aria-hidden="true">
+		<span class="section-spine__signal" aria-hidden="true"></span>
+	</div>
+
+	<Section spacing="md" class="section--continuity">
+		<div class="section-backdrop section-backdrop--top" aria-hidden="true"></div>
+		<div class="spine-connector spine-connector--origin" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="md">
+			<div class="editorial reveal-on-scroll">
+				<p class="section-eyebrow">Quién</p>
+				<p class="editorial__lead">
+					YSWorks es la marca profesional de Yeredey Suárez,
+					especializada en automatización práctica con IA y
+					sistemas web.
+				</p>
+				<p class="editorial__body">
+					El trato es directo: el alcance de cada proyecto se
+					define con claridad desde el principio, las
+					decisiones importantes se toman con responsabilidad,
+					y la comunicación no pasa por intermediarios.
+				</p>
+				<p class="editorial__note">
+					Más información en <a href="/legal">Legal</a>.
+				</p>
+			</div>
+		</Container>
+	</Section>
+
+	<Section
+		spacing="lg"
+		id="ingenieria-silenciosa"
+		class="section--band corner-frame section--continuity"
+	>
+		<div class="section-backdrop section-backdrop--fade-both" aria-hidden="true"></div>
+		<div class="spine-connector" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="lg">
+			<div class="split reveal-on-scroll">
+				<div class="section-heading section-heading--compact">
+					<Badge>Ingeniería silenciosa</Badge>
+					<h2>Complejidad invisible, simplicidad visible.</h2>
+					<p>
+						Un buen sistema se siente tranquilo desde fuera. El
+						trabajo detrás puede ser complejo, pero la
+						experiencia pública se mantiene clara, rápida y
+						fácil de entender.
+					</p>
+				</div>
+				<ul class="principle-grid">
+					{
+						principles.map((principle, index) => (
+							<li>
+								<span class="principle-grid__index">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<p>{principle}</p>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</Container>
+	</Section>
+
+	<Section spacing="lg" id="confianza" class="section--continuity">
+		<div class="spine-connector" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="lg">
+			<div class="trust-panel depth-card corner-frame reveal-on-scroll">
+				<div class="section-heading section-heading--compact">
+					<Badge>Confianza</Badge>
+					<h2>La confianza se construye con claridad, límites y trabajo verificable.</h2>
+				</div>
+				<ul class="principle-grid">
+					{
+						trustPrinciples.map((principle, index) => (
+							<li>
+								<span class="principle-grid__index">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<p>{principle}</p>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</Container>
+	</Section>
+
+	<Section spacing="lg" class="section--continuity">
+		<div class="spine-connector" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="md">
+			<div class="proof-note depth-card corner-frame reveal-on-scroll">
+				<img
+					class="proof-note__mark"
+					src="/brand/final/ysworks-monogram-approved-color.png"
+					width="76"
+					height="40"
+					alt=""
+				/>
+				<div class="proof-note__body">
+					<h2>La prueba es este sitio</h2>
+					<p>
+						Todavía no hay clientes ni proyectos que mostrar en
+						público, así que la muestra más honesta de cómo se
+						construye es el propio sitio: código sin
+						dependencias innecesarias, rápido, accesible, y con
+						el mismo criterio de claridad descrito arriba —
+						verificable, no afirmado.
+					</p>
+				</div>
+			</div>
+		</Container>
+	</Section>
+
+	<Section spacing="lg" class="section--continuity">
+		<div class="spine-connector spine-connector--terminus" aria-hidden="true">
+			<span class="spine-connector__line"></span>
+			<span class="spine-connector__node"></span>
+		</div>
+		<Container size="md">
+			<ClosingCta
+				heading="¿Quieres saber si esto encaja?"
+				body="La mejor forma de saberlo es hablarlo directamente."
+				ctaLabel="Escribir a YSWorks"
+			/>
+		</Container>
+	</Section>
+	</div>
+
+	<Footer slot="footer" />
+</BaseLayout>
+
+<style>
+	.page-header {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 40rem;
+	}
+
+	.page-header h1 {
+		font-size: var(--font-size-32);
+		line-height: var(--line-height-tight);
+	}
+
+	.page-header p {
+		font-size: var(--font-size-18);
+	}
+
+	.editorial {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 40rem;
+		padding-left: var(--space-6);
+		border-left: 2px solid var(--color-accent-border);
+	}
+
+	.editorial a {
+		color: var(--color-text-primary);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.editorial__lead {
+		color: var(--color-text-primary);
+		font-size: var(--font-size-24);
+		line-height: var(--line-height-heading);
+	}
+
+	.editorial__body {
+		color: var(--color-text-secondary);
+	}
+
+	.editorial__note {
+		margin-top: var(--space-2);
+		color: var(--color-text-muted);
+		font-size: var(--font-size-14);
+	}
+
+	.proof-note {
+		display: grid;
+		gap: var(--space-4);
+		align-items: start;
+		max-width: 40rem;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-16);
+		background: var(--color-surface);
+		padding: var(--space-6);
+	}
+
+	.proof-note__body {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.proof-note__body h2 {
+		font-size: var(--font-size-24);
+		line-height: var(--line-height-heading);
+	}
+
+	.section-heading {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 44rem;
+	}
+
+	.section-heading--compact {
+		margin-bottom: 0;
+	}
+
+	.section-heading h2 {
+		font-size: var(--font-size-24);
+		line-height: var(--line-height-heading);
+		text-wrap: balance;
+	}
+
+	.split {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	/* Reused as-is by both "Ingeniería silenciosa" and "Confianza" — the
+	   same numbered-chip device (already established by /servicios'
+	   Proceso 01-04 cards) repeated here on purpose, so the two
+	   signature sections read as part of one system language rather
+	   than two unrelated blocks of bullet text. */
+	.principle-grid {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.principle-grid li {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-3);
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-8);
+		background: var(--color-surface);
+		padding: var(--space-3) var(--space-4);
+		transition:
+			transform var(--motion-duration-base) var(--motion-ease-standard),
+			border-color var(--motion-duration-base) var(--motion-ease-standard);
+	}
+
+	.principle-grid li:hover,
+	.principle-grid li:focus-within {
+		transform: translateY(-2px);
+		border-color: var(--color-accent-border);
+	}
+
+	.principle-grid__index {
+		flex-shrink: 0;
+		color: var(--color-accent-strong);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-12);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.principle-grid p {
+		margin: 0;
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-14);
+	}
+
+	.trust-panel {
+		position: relative;
+		display: grid;
+		gap: var(--space-6);
+		border: 1px solid var(--color-border-subtle);
+		border-radius: var(--radius-16);
+		background:
+			radial-gradient(120% 140% at 100% 0%, var(--color-accent-soft), transparent 60%),
+			var(--color-surface);
+		padding: var(--space-6);
+		overflow: hidden;
+	}
+
+	@media (min-width: 768px) {
+		.page-header h1 {
+			font-size: var(--font-size-48);
+		}
+
+		.section-heading h2 {
+			font-size: var(--font-size-32);
+		}
+
+		.split {
+			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		}
+
+		.split .section-heading--compact {
+			padding-right: var(--space-8);
+			border-right: 1px solid var(--color-border-subtle);
+		}
+
+		.principle-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.trust-panel {
+			padding: var(--space-10);
+		}
+
+		.proof-note {
+			grid-template-columns: auto 1fr;
+			padding: var(--space-8);
+		}
+	}
+</style>

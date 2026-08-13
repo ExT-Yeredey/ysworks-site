@@ -1,0 +1,671 @@
+@import "./tokens.css";
+@import "./theme.css";
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	min-width: 320px;
+	background: var(--color-bg);
+	color: var(--color-text-primary);
+	font-family: var(--font-sans);
+	font-size: 16px;
+	line-height: var(--line-height-body);
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	scroll-behavior: smooth;
+	overflow-x: hidden;
+}
+
+/* Keeps in-page anchor targets (e.g. #sobre, #proceso) clear of the
+   sticky navbar (fixed height across breakpoints, see Navbar.astro). */
+[id] {
+	scroll-margin-top: 5.25rem;
+}
+
+body {
+	min-height: 100vh;
+	margin: 0;
+	background: var(--color-bg);
+	color: var(--color-text-primary);
+	overflow-x: hidden;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+::selection {
+	background: var(--color-accent-soft);
+	color: var(--color-text-primary);
+}
+
+:focus {
+	outline: none;
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus-ring-color);
+	outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+h1,
+h2,
+h3 {
+	color: var(--color-text-primary);
+	font-weight: var(--font-weight-semibold);
+	line-height: var(--line-height-heading);
+}
+
+p {
+	color: var(--color-text-secondary);
+}
+
+.skip-link {
+	position: fixed;
+	top: var(--space-3);
+	left: var(--space-3);
+	z-index: 100;
+	transform: translateY(calc(-100% - var(--space-6)));
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-6);
+	background: var(--color-surface-elevated);
+	color: var(--color-text-primary);
+	font-size: var(--font-size-14);
+	font-weight: var(--font-weight-medium);
+	padding: var(--space-2) var(--space-3);
+	transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.skip-link:focus-visible {
+	transform: translateY(0);
+}
+
+.site-shell {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.site-main {
+	flex: 1;
+}
+
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image:
+		repeating-linear-gradient(90deg, var(--color-border-subtle) 0 1px, transparent 1px 6rem),
+		repeating-linear-gradient(0deg, var(--color-border-subtle) 0 1px, transparent 1px 6rem);
+	opacity: 0.16;
+	-webkit-mask-image: radial-gradient(120% 70% at 50% 0%, black, transparent 75%);
+	mask-image: radial-gradient(120% 70% at 50% 0%, black, transparent 75%);
+}
+
+.page-spine-echo {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-2);
+	margin-bottom: var(--space-4);
+}
+
+.page-spine-echo__line {
+	width: 1px;
+	height: 2rem;
+	background: linear-gradient(180deg, transparent, var(--color-accent-border));
+}
+
+.section--continuity {
+	position: relative;
+}
+
+.section-backdrop {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image:
+		repeating-linear-gradient(90deg, var(--color-border-subtle) 0 1px, transparent 1px 6rem),
+		repeating-linear-gradient(0deg, var(--color-border-subtle) 0 1px, transparent 1px 6rem);
+	opacity: 0.35;
+}
+
+.section-backdrop--top {
+	-webkit-mask-image: linear-gradient(180deg, black, transparent 65%);
+	mask-image: linear-gradient(180deg, black, transparent 65%);
+}
+
+.section-backdrop--fade-both {
+	-webkit-mask-image: linear-gradient(
+		180deg,
+		transparent,
+		black 25%,
+		black 75%,
+		transparent
+	);
+	mask-image: linear-gradient(180deg, transparent, black 25%, black 75%, transparent);
+}
+
+.section-spine {
+	position: relative;
+}
+
+.section-spine > .section {
+	position: relative;
+}
+
+.section-spine__line {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 1px;
+	z-index: 0;
+	background: linear-gradient(
+		180deg,
+		transparent,
+		var(--color-accent-border) 8%,
+		var(--color-accent-border) 92%,
+		transparent
+	);
+	opacity: 0.3;
+	pointer-events: none;
+}
+
+.section-spine__signal {
+	position: absolute;
+	top: -8rem;
+	left: 0;
+	width: 100%;
+	height: 8rem;
+	background: linear-gradient(180deg, transparent, var(--color-accent-strong), transparent);
+	opacity: 0.9;
+	animation: spine-signal 9s linear infinite;
+}
+
+@keyframes spine-signal {
+	to {
+		top: 100%;
+	}
+}
+
+.spine-connector {
+	position: absolute;
+	top: -3rem;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	pointer-events: none;
+}
+
+.spine-connector::before {
+	content: "";
+	position: absolute;
+	top: 1.5rem;
+	left: 50%;
+	width: 8rem;
+	height: 8rem;
+	transform: translate(-50%, -50%);
+	border-radius: var(--radius-full);
+	background: radial-gradient(closest-side, var(--color-accent-glow), transparent);
+	opacity: 0.3;
+	filter: blur(6px);
+}
+
+.spine-connector__line {
+	position: relative;
+	width: 1px;
+	height: 3rem;
+	background: linear-gradient(180deg, transparent, var(--color-accent-border));
+}
+
+/* The bridge opening a spine (right after a hero, or right after a
+   page's own header) is the spine's literal point of origin —
+   reaching further up and glowing a little stronger than the mid-page
+   bridges below it, so it reads as "sourced from" whatever sits above
+   it rather than just another identical stop along the way. */
+.spine-connector--origin {
+	top: -4.5rem;
+}
+
+.spine-connector--origin .spine-connector__line {
+	height: 4.5rem;
+}
+
+.spine-connector--origin::before {
+	width: 10rem;
+	height: 10rem;
+	opacity: 0.36;
+}
+
+.spine-connector__node {
+	position: relative;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: var(--radius-full);
+	background: var(--color-accent-strong);
+	box-shadow: 0 0 0 5px var(--color-accent-soft);
+	animation: scene-pulse 2600ms ease-in-out infinite;
+}
+
+/* A spine's last stop: a slightly stronger glow than the other
+   bridges so the thread visibly "arrives" rather than just fading out
+   at an arbitrary point. */
+.spine-connector--terminus::before {
+	width: 11rem;
+	height: 11rem;
+	opacity: 0.4;
+}
+
+.arc-bridge {
+	position: absolute;
+	top: -5rem;
+	left: 0;
+	width: 100%;
+	height: 10rem;
+	z-index: 0;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.arc-bridge__glow {
+	fill: none;
+	stroke: var(--color-accent);
+	stroke-width: 5;
+	stroke-linecap: round;
+	opacity: 0.17;
+	filter: blur(15px);
+}
+
+.arc-bridge__core {
+	fill: none;
+	stroke: var(--color-accent-strong);
+	stroke-width: 1.2;
+	stroke-linecap: round;
+	opacity: 0.32;
+	animation: arc-bridge-pulse 4200ms ease-in-out infinite;
+}
+
+/* The bridge right after the hero (Servicios) still sits closer in
+   intensity to the hero's own arc than the plain `.arc-bridge__core`
+   default, so the handoff still reads as the same line continuing —
+   just scaled down together with the new quieter baseline above. */
+.arc-bridge--origin .arc-bridge__glow {
+	stroke-width: 6;
+	opacity: 0.2;
+}
+
+.arc-bridge--origin .arc-bridge__core {
+	stroke-width: 1.5;
+	opacity: 0.42;
+}
+
+/* Named distinctly from index.astro's own `arc-pulse` (used by the
+   hero's arc-core) even though both do the same kind of thing —
+   `@keyframes` names aren't scoped by Astro's component-style
+   isolation the way selectors are, so two different keyframe bodies
+   sharing one name would silently collide (last one in the compiled
+   CSS wins for both usages, at the wrong intensity for one of them). */
+@keyframes arc-bridge-pulse {
+	0%,
+	100% {
+		opacity: 0.5;
+	}
+
+	50% {
+		opacity: 0.24;
+	}
+}
+
+.orbital-glow {
+	position: absolute;
+	z-index: 0;
+	width: var(--orbital-size, 30rem);
+	height: var(--orbital-size, 30rem);
+	border-radius: var(--radius-full);
+	background: radial-gradient(closest-side, var(--color-accent-glow), transparent);
+	filter: blur(6px);
+	opacity: var(--orbital-opacity, 0.32);
+	pointer-events: none;
+}
+
+/* Structural utilities for section-level visual rhythm and premium
+   background treatments, kept unscoped here (not in a page's own
+   scoped <style>) because they're applied via a `class` prop on
+   shared layout components (Section) whose rendered element carries
+   that component's own Astro scope id, not the page's. */
+.section--framed {
+	position: relative;
+	overflow: hidden;
+}
+
+.section--band {
+	background: var(--color-bg-elevated);
+	border-block: 1px solid var(--color-border-subtle);
+}
+
+/* Blueprint-style corner accent — a small repeated device (echoing
+   "Ingeniería silenciosa") applied to a wrapping element to give a
+   section a designed, instrumented feel instead of a plain bordered
+   block. Two opposite corners only, so it reads as a frame detail,
+   not a full border. */
+.corner-frame {
+	position: relative;
+}
+
+.corner-frame::before,
+.corner-frame::after {
+	content: "";
+	position: absolute;
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 1px solid var(--color-accent-border);
+	opacity: 0.7;
+	pointer-events: none;
+}
+
+.corner-frame::before {
+	top: -1px;
+	left: -1px;
+	border-right: none;
+	border-bottom: none;
+}
+
+.corner-frame::after {
+	bottom: -1px;
+	right: -1px;
+	border-left: none;
+	border-top: none;
+}
+
+/* System panel — a small reusable "product/UI mock" device (window
+   chrome bar + labeled body) used anywhere the site needs to show an
+   abstract system/interface without implying a real screenshot: the
+   hero's system preview and the Acceso static workspace preview both
+   reuse this exact component for visual consistency. */
+.system-panel {
+	position: relative;
+	border: 1px solid var(--color-border-subtle);
+	border-radius: var(--radius-16);
+	background: var(--color-surface);
+	box-shadow: var(--shadow-overlay);
+	overflow: hidden;
+}
+
+.system-panel__bar {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	padding: var(--space-3) var(--space-4);
+	border-bottom: 1px solid var(--color-border-subtle);
+	background: var(--color-surface-elevated);
+}
+
+.system-panel__dots {
+	display: flex;
+	gap: var(--space-1);
+	flex-shrink: 0;
+}
+
+.system-panel__dots span {
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: var(--radius-full);
+	background: var(--color-border-strong);
+}
+
+.system-panel__label {
+	color: var(--color-text-muted);
+	font-family: var(--font-mono);
+	font-size: var(--font-size-12);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.system-panel__body {
+	padding: var(--space-6);
+}
+
+/* SVG line-draw: connector paths animate in via stroke-dashoffset
+   once their containing .reveal-on-scroll ancestor becomes visible —
+   CSS/SVG only, no animation library. --line-length must be set
+   per-path (approx. path length) via inline style. */
+.draw-line {
+	stroke-dasharray: var(--line-length, 200);
+	stroke-dashoffset: var(--line-length, 200);
+}
+
+.reveal-on-scroll.is-visible .draw-line,
+.reveal .draw-line {
+	animation: draw-line 900ms var(--motion-ease-emphasized) forwards;
+	animation-delay: var(--line-delay, 300ms);
+}
+
+@keyframes draw-line {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+/* Inline keyword accent for headlines — a single-hue highlight
+   (never a second accent color, per VISUAL_DIRECTION.md's "one
+   accent" discipline) used to give a headline visual rhythm without
+   centering everything or adding decoration that competes with the
+   words themselves. */
+.text-accent {
+	color: var(--color-accent-strong);
+}
+
+/* Depth card — a floating, layered surface (used for the hero's
+   product/system visual and any other "elevated panel" that needs to
+   read as physically closer to the viewer than the page background).
+   Two shadow layers (a tight contact shadow + a soft ambient one)
+   instead of one flat shadow is what actually reads as "depth" rather
+   than "a card with a shadow." */
+.depth-card {
+	position: relative;
+	border: 1px solid var(--color-border-subtle);
+	border-radius: var(--radius-16);
+	background: var(--color-surface-elevated);
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.4),
+		0 24px 48px -12px rgb(0 0 0 / 0.55),
+		0 0 0 1px rgb(255 255 255 / 0.02) inset;
+	transition:
+		transform var(--motion-duration-base) var(--motion-ease-standard),
+		border-color var(--motion-duration-base) var(--motion-ease-standard),
+		box-shadow var(--motion-duration-base) var(--motion-ease-standard);
+}
+
+.depth-card:hover,
+.depth-card:focus-within {
+	transform: translateY(-3px);
+	border-color: var(--color-accent-border);
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.4),
+		0 32px 64px -14px rgb(0 0 0 / 0.6),
+		0 0 0 1px var(--color-accent-soft) inset;
+}
+
+/* Idle float — a very slow, subtle vertical drift for elements that
+   should feel "alive" without asking for attention (hero panel
+   cards). Each instance sets its own --float-duration/--float-delay
+   inline so a group of cards drifts out of phase with each other
+   instead of moving in lockstep, which is what actually reads as
+   ambient life rather than a single object bobbing. */
+.float-idle {
+	animation: float-idle var(--float-duration, 7s) ease-in-out infinite;
+	animation-delay: var(--float-delay, 0s);
+}
+
+@keyframes float-idle {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(-8px);
+	}
+}
+
+/* Pointer-parallax — a handful of layered elements shift a few
+   pixels opposite the cursor to sell depth on pointer-capable
+   devices. Driven by --px/--py custom properties set by a small
+   inline script (see index.astro), never by a library. Elements
+   without JS, on touch devices, or under reduced-motion simply stay
+   at rest (0,0) — this is decoration, not layout, so nothing breaks
+   in its absence. */
+.parallax-layer {
+	transform: translate3d(
+		calc(var(--px, 0) * var(--parallax-strength, 6px)),
+		calc(var(--py, 0) * var(--parallax-strength, 6px)),
+		0
+	);
+	transition: transform 300ms var(--motion-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.float-idle {
+		animation: none;
+	}
+
+	.parallax-layer {
+		transform: none !important;
+	}
+}
+
+@keyframes scene-pulse {
+	0%,
+	100% {
+		opacity: 1;
+		box-shadow: 0 0 0 4px var(--color-accent-soft);
+	}
+
+	50% {
+		opacity: 0.7;
+		box-shadow: 0 0 0 7px transparent;
+	}
+}
+
+.pulse-dot {
+	display: inline-block;
+	width: 0.4rem;
+	height: 0.4rem;
+	border-radius: var(--radius-full);
+	background: var(--color-accent-strong);
+	box-shadow: 0 0 0 4px var(--color-accent-soft);
+	animation: scene-pulse 2600ms ease-in-out infinite;
+}
+
+/* Small mono editorial label used above a section's main content to
+   give it a named place in the page's rhythm ("Áreas de trabajo",
+   "Explorar"...) instead of an unlabeled block dropping in. */
+.section-eyebrow {
+	position: relative;
+	margin: 0 0 var(--space-4);
+	color: var(--color-text-muted);
+	font-family: var(--font-mono);
+	font-size: var(--font-size-12);
+	font-weight: var(--font-weight-medium);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.reveal {
+	animation: reveal-up var(--motion-duration-slow) var(--motion-ease-emphasized)
+		both;
+	animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes reveal-up {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Scroll-reveal (see the two <script> tags in BaseLayout.astro).
+   Visible by default — the pre-hidden state only ever applies once
+   `js-scroll-reveal-ready` is present on <html>, so no-JS and
+   reduced-motion visitors always see fully visible content. */
+.reveal-on-scroll {
+	opacity: 1;
+	transform: none;
+}
+
+html.js-scroll-reveal-ready .reveal-on-scroll:not(.is-visible) {
+	opacity: 0;
+	transform: translateY(20px);
+}
+
+.reveal-on-scroll.is-visible {
+	opacity: 1;
+	transform: none;
+	transition:
+		opacity var(--motion-duration-slow) var(--motion-ease-emphasized),
+		transform var(--motion-duration-slow) var(--motion-ease-emphasized);
+	transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media (max-width: 767.98px) {
+	:root {
+		--motion-duration-slow: 200ms;
+	}
+
+	html.js-scroll-reveal-ready .reveal-on-scroll:not(.is-visible) {
+		transform: translateY(8px);
+	}
+
+	.reveal {
+		animation-delay: calc(var(--reveal-delay, 0ms) * 0.5);
+	}
+
+	.reveal-on-scroll.is-visible {
+		transition-delay: calc(var(--reveal-delay, 0ms) * 0.4);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}

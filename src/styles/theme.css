@@ -1,0 +1,25 @@
+:root {
+	color-scheme: dark;
+
+	--color-bg: #0a0a0a;
+	--color-bg-elevated: #121214;
+	--color-bg-translucent: rgb(10 10 10 / 0.82);
+	--color-surface: #18181b;
+	--color-surface-elevated: #202024;
+	--color-border-subtle: rgb(250 250 250 / 0.08);
+	--color-border-strong: rgb(250 250 250 / 0.16);
+
+	--color-text-primary: #fafafa;
+	--color-text-secondary: #d6d6de;
+	--color-text-muted: #b3b3c2;
+	--color-text-disabled: #86869a;
+
+	--color-accent: #6d5ef7;
+	--color-accent-strong: #8376f8;
+	--color-accent-soft: rgb(109 94 247 / 0.18);
+	--color-accent-border: rgb(131 118 248 / 0.36);
+	--color-accent-glow: rgb(109 94 247 / 0.28);
+
+	--focus-ring-color: rgb(131 118 248 / 0.72);
+	--focus-ring-offset: #0a0a0a;
+}
